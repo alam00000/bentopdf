@@ -5,6 +5,7 @@ import type { SocketData } from '../types';
 import { requirePdfInput, processBatch } from '../types';
 import { PDFDocument, PageSizes } from 'pdf-lib';
 import { loadPdfDocument } from '../../utils/load-pdf-document.js';
+import { drawBookletPage } from '../../utils/booklet-placement.js';
 
 const paperSizeLookup: Record<string, [number, number]> = {
   Letter: PageSizes.Letter,
@@ -135,31 +136,16 @@ export class BookletNode extends BaseWorkflowNode {
               }
 
               if (pageNumber >= 1 && pageNumber <= totalPages) {
-                const [embeddedPage] = await outputDoc.embedPdf(sourceDoc, [
-                  pageNumber - 1,
-                ]);
-                const { width: srcW, height: srcH } = embeddedPage;
-                const availableWidth = cellWidth - padding * 2;
-                const availableHeight = cellHeight - padding * 2;
-                const scale = Math.min(
-                  availableWidth / srcW,
-                  availableHeight / srcH
+                await drawBookletPage(
+                  outputPage,
+                  sourceDoc.getPage(pageNumber - 1),
+                  {
+                    x: c * cellWidth + padding,
+                    y: sheetHeight - (r + 1) * cellHeight + padding,
+                    width: cellWidth - padding * 2,
+                    height: cellHeight - padding * 2,
+                  }
                 );
-                const scaledWidth = srcW * scale;
-                const scaledHeight = srcH * scale;
-                const x =
-                  c * cellWidth + padding + (availableWidth - scaledWidth) / 2;
-                const y =
-                  sheetHeight -
-                  (r + 1) * cellHeight +
-                  padding +
-                  (availableHeight - scaledHeight) / 2;
-                outputPage.drawPage(embeddedPage, {
-                  x,
-                  y,
-                  width: scaledWidth,
-                  height: scaledHeight,
-                });
               }
             }
           }

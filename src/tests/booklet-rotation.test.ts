@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { degrees, PDFDocument, StandardFonts } from 'pdf-lib';
+import {
+  degrees,
+  PDFDocument,
+  PDFName,
+  PDFNumber,
+  StandardFonts,
+} from 'pdf-lib';
 import { getDocument, Util } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { expect, it, vi } from 'vitest';
 import { BookletNode } from '../js/workflow/nodes/booklet-node';
@@ -39,10 +45,11 @@ vi.mock('../js/utils/setup-pdf-worker.js', () => ({}));
 async function rotationFixture() {
   const document = await PDFDocument.create();
   const font = await document.embedFont(StandardFonts.Helvetica);
+  document.catalog.Pages().set(PDFName.of('Rotate'), PDFNumber.of(270));
 
-  for (const [index, angle] of [0, 90, 180, 270].entries()) {
+  for (const [index, angle] of [0, 90, 180, null].entries()) {
     const sourcePage = document.addPage([200, 400]);
-    sourcePage.setRotation(degrees(angle));
+    if (angle !== null) sourcePage.setRotation(degrees(angle));
     sourcePage.drawText(`Page ${index + 1}`, {
       x: 100,
       y: 200,
