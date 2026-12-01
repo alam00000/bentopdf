@@ -20,6 +20,13 @@ describe('nginx base URL', () => {
     expect(normalizeBasePath('/tools/bentopdf/')).toBe('/tools/bentopdf');
   });
 
+  it.each(['/pdf$&/', '/pdf$host/', '/my pdf/', '/pdf;/', '/pdf{x}/'])(
+    'rejects %s as base URL',
+    (baseUrl) => {
+      expect(() => applyBaseUrl(conf, baseUrl)).toThrow(/BASE_URL/);
+    }
+  );
+
   it('leaves the config unchanged without a base URL', () => {
     expect(applyBaseUrl(conf, '')).toBe(conf);
     expect(applyBaseUrl(conf, '/')).toBe(conf);

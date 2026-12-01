@@ -6,7 +6,13 @@ import { fileURLToPath } from 'node:url';
 export function normalizeBasePath(baseUrl = '') {
   const trimmed = baseUrl.trim().replace(/\/+$/, '');
   if (!trimmed) return '';
-  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  const base = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  if (!/^[A-Za-z0-9._~/-]+$/.test(base)) {
+    throw new Error(
+      `BASE_URL may only contain letters, digits and . _ ~ / -, got "${baseUrl}"`
+    );
+  }
+  return base;
 }
 
 export function applyBaseUrl(conf, baseUrl) {
