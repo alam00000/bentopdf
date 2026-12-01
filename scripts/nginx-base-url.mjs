@@ -4,12 +4,11 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export function normalizeBasePath(baseUrl = '') {
-  const trimmed = baseUrl.trim().replace(/\/+$/, '');
-  if (!trimmed) return '';
-  const base = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
-  if (!/^[A-Za-z0-9._~/-]+$/.test(base)) {
+  const base = baseUrl.replace(/\/+$/, '');
+  if (!base) return '';
+  if (!/^\/[A-Za-z0-9._~/-]+$/.test(base)) {
     throw new Error(
-      `BASE_URL may only contain letters, digits and . _ ~ / -, got "${baseUrl}"`
+      `BASE_URL must start with / and may only contain letters, digits and . _ ~ / -, got "${baseUrl}"`
     );
   }
   return base;
