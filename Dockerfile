@@ -80,6 +80,8 @@ RUN --mount=type=secret,id=VITE_CORS_PROXY_URL,required=false \
     VITE_CORS_PROXY_SECRET=$(cat /run/secrets/VITE_CORS_PROXY_SECRET 2>/dev/null || echo "") \
     npm run build:with-docs
 
+RUN node scripts/nginx-base-url.mjs nginx.conf
+
 # Production stage
 FROM quay.io/nginx/nginx-unprivileged:alpine-slim
 
@@ -98,7 +100,7 @@ RUN apk upgrade --no-cache
 USER nginx
 
 COPY --chown=nginx:nginx --from=builder /app/dist /usr/share/nginx/html${BASE_URL%/}
-COPY --chown=nginx:nginx nginx.conf /etc/nginx/nginx.conf
+COPY --chown=nginx:nginx --from=builder /app/nginx.conf /etc/nginx/nginx.conf
 COPY --chown=nginx:nginx --from=builder /app/security-headers.conf /etc/nginx/security-headers.conf
 COPY --chown=nginx:nginx --from=builder /app/security-headers-docs.conf /etc/nginx/security-headers-docs.conf
 COPY --chown=nginx:nginx --chmod=755 nginx-ipv6.sh /docker-entrypoint.d/99-disable-ipv6.sh
