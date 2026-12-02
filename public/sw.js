@@ -290,7 +290,7 @@ function getLocalPathForCDNUrl(pathname) {
  * Handles both local and CDN URLs
  */
 const CACHEABLE_EXTENSIONS =
-  /\.(js|mjs|css|wasm|whl|zip|json|png|jpg|jpeg|gif|svg|woff|woff2|ttf|gz|br)$/;
+  /\.(js|mjs|css|wasm|whl|zip|json|png|jpg|jpeg|gif|svg|woff|woff2|ttf|pfb|bcmap|gz|br)$/;
 
 function shouldCache(pathname, isCDN = false) {
   if (isCDN) {
