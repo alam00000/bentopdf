@@ -23,7 +23,7 @@ Trim the margins of your PDF pages using a visual cropping interface. Draw a cro
 - Live preview of the selected crop area
 - Supports PDFs of any page size or orientation
 - Default crop only sets each page's crop box, so text, links and vector graphics stay as they were and the trimmed area can be restored later
-- Optional **Flattening Crop** renders each cropped page as a JPEG image at the cropped size, so the trimmed area is removed from the file for good
+- Optional **Flattening Crop** renders each cropped page as a JPEG image at the cropped size, so the trimmed area is no longer part of those pages
 
 ## Use Cases
 
@@ -37,7 +37,7 @@ Trim the margins of your PDF pages using a visual cropping interface. Draw a cro
 
 - The crop overlay can be freely resized and repositioned. Drag the corners for proportional resizing or the edges for one-axis adjustment.
 - For documents where every page needs the same crop, set it on the first page -- the tool remembers your crop region as you navigate pages.
-- Turn on **Flattening Crop** when the trimmed area must not stay in the file, for example before sharing an excerpt. The cropped pages become images, so their text is no longer selectable and the file is usually larger.
+- Turn on **Flattening Crop** when the trimmed area should not stay on the page, for example before sharing an excerpt. The cropped pages become images, so their text is no longer selectable and the file is usually larger.
 - If you need to standardize page sizes rather than visually crop, the Fix Page Size tool may be a better fit.
 
 ## Related Tools
