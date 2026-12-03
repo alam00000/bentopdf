@@ -30,23 +30,16 @@ export class PDFInputNode extends BaseWorkflowNode {
     const arrayBuffer = await readFileAsArrayBuffer(file);
     const bytes = new Uint8Array(arrayBuffer as ArrayBuffer);
 
-    let isEncrypted = false;
-    try {
-      await loadPdfDocument(bytes);
-    } catch {
-      isEncrypted = true;
-    }
+    const document = await loadPdfDocument(bytes).catch(() => {
+      throw new Error(wfError('failedToLoadFile', { file: file.name }));
+    });
 
-    if (isEncrypted) {
-      try {
-        await loadPdfDocument(bytes);
-      } catch {
-        throw new Error(wfError('failedToLoadFile', { file: file.name }));
-      }
+    // loadPdfDocument() ignores encryption and already strips it when no
+    // password is needed, so a document that is still encrypted needs one.
+    if (document.isEncrypted) {
       throw new EncryptedPDFError(file.name);
     }
 
-    const document = await loadPdfDocument(bytes);
     this.files.push({
       type: 'pdf',
       document,
