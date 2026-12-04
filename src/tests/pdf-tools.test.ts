@@ -61,6 +61,7 @@ describe('Tool Configuration Arrays', () => {
     });
 
     it('should have the correct number of tools', () => {
+      expect(multiFileTools).toHaveLength(16);
       expect(multiFileTools).toHaveLength(18);
     });
 
