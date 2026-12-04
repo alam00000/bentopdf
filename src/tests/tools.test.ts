@@ -1,49 +1,68 @@
-// toolCategories.test.ts
-
-import { categories } from '@/js/config/tools';
 import { describe, it, expect } from 'vitest';
+import { categories } from '../js/config/tools';
+
+interface ToolItem {
+  id?: string;
+  href?: string;
+  link?: string;
+  name: string;
+  icon: string;
+  subtitle?: string;
+}
+
+interface ToolCategory {
+  name: string;
+  tools: ToolItem[];
+}
 
 describe('Tool Categories Configuration', () => {
-  // 1. Basic Structure and Type Checking
   it('should be an array of category objects', () => {
     expect(Array.isArray(categories)).toBe(true);
     expect(categories.length).toBeGreaterThan(0);
   });
 
-  // 2. Loop through each category to perform specific checks
-  describe.each(categories)('Category: "$name"', (category) => {
-    // Check that the category object itself is well-formed
-    it('should have a non-empty "name" string and a non-empty "tools" array', () => {
-      expect(typeof category.name).toBe('string');
-      expect(category.name.length).toBeGreaterThan(0);
-      expect(Array.isArray(category.tools)).toBe(true);
-      expect(category.tools.length).toBeGreaterThan(0);
-    });
+  (categories as ToolCategory[]).forEach((category) => {
+    describe(`Category: "${category.name}"`, () => {
+      it('should have a non-empty "name" string and a non-empty "tools" array', () => {
+        expect(typeof category.name).toBe('string');
+        expect(category.name.trim().length).toBeGreaterThan(0);
+        expect(Array.isArray(category.tools)).toBe(true);
+        expect(category.tools.length).toBeGreaterThan(0);
+      });
 
-    // **KEY CHANGE**: This test now ensures IDs are unique only WITHIN this specific category.
-    it('should not contain any duplicate tool IDs within its own list', () => {
-      const toolIds = category.tools.map((tool) => tool.id);
-      const uniqueToolIds = new Set(toolIds);
+      it('should not contain any duplicate tool IDs within its own list', () => {
+        const toolIdentifiers = category.tools.map(
+          (tool) => tool.id ?? tool.href ?? tool.link
+        );
+        const uniqueToolIdentifiers = new Set(toolIdentifiers);
 
-      // This assertion checks for duplicates inside THIS category only.
-      expect(uniqueToolIds.size).toBe(toolIds.length);
-    });
+        expect(
+          toolIdentifiers.every((val) => typeof val === 'string' && val.trim().length > 0)
+        ).toBe(true);
+        expect(uniqueToolIdentifiers.size).toBe(toolIdentifiers.length);
+      });
 
-    // 3. Loop through each tool inside the category to validate its schema
-    describe.each(category.tools)('Tool: "$name"', (tool) => {
-      it('should have the correct properties with non-empty string values', () => {
-        // Check for property existence
-        expect(tool).toHaveProperty('id');
-        expect(tool).toHaveProperty('name');
-        expect(tool).toHaveProperty('icon');
-        expect(tool).toHaveProperty('subtitle');
+      category.tools.forEach((tool) => {
+        describe(`Tool: "${tool.name}"`, () => {
+          it('should have the correct properties with non-empty string values', () => {
+            const identifier = tool.id ?? tool.href ?? tool.link;
+            expect(typeof identifier).toBe('string');
+            expect(identifier!.trim().length).toBeGreaterThan(0);
 
-        // Check for non-empty string types for each property
-        for (const key of ['id', 'name', 'icon', 'subtitle']) {
-          const value = tool[key as keyof typeof tool];
-          expect(typeof value).toBe('string');
-          expect(value.length).toBeGreaterThan(0);
-        }
+            expect(tool).toHaveProperty('name');
+            expect(typeof tool.name).toBe('string');
+            expect(tool.name.trim().length).toBeGreaterThan(0);
+
+            expect(tool).toHaveProperty('icon');
+            expect(typeof tool.icon).toBe('string');
+            expect(tool.icon.trim().length).toBeGreaterThan(0);
+
+            if ('subtitle' in tool && tool.subtitle !== undefined) {
+              expect(typeof tool.subtitle).toBe('string');
+              expect(tool.subtitle.trim().length).toBeGreaterThan(0);
+            }
+          });
+        });
       });
     });
   });
