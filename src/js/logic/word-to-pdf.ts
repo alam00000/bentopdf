@@ -1,7 +1,10 @@
-// NOTE: This is a work in progress and does not work correctly as of yet
+// NOTE: This is a work in progress and does not work correctly yet
+import DOMPurify from 'dompurify';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
+
+import { trText } from '../i18n/i18n.js';
 
 export async function wordToPdf() {
   const file = state.files[0];
@@ -15,13 +18,18 @@ export async function wordToPdf() {
   try {
     const mammothOptions = {
       // @ts-expect-error TS(2304) FIXME: Cannot find name 'mammoth'.
-      convertImage: mammoth.images.inline((element: any) => {
-        return element.read('base64').then((imageBuffer: any) => {
-          return {
-            src: `data:${element.contentType};base64,${imageBuffer}`,
-          };
-        });
-      }),
+      convertImage: mammoth.images.inline(
+        (element: {
+          read: (encoding: string) => Promise<string>;
+          contentType: string;
+        }) => {
+          return element.read('base64').then((imageBuffer: string) => {
+            return {
+              src: `data:${element.contentType};base64,${imageBuffer}`,
+            };
+          });
+        }
+      ),
     };
     const arrayBuffer = await readFileAsArrayBuffer(file);
     // @ts-expect-error TS(2304) FIXME: Cannot find name 'mammoth'.
@@ -36,17 +44,20 @@ export async function wordToPdf() {
     const downloadBtn = document.getElementById('preview-download-btn');
     const closeBtn = document.getElementById('preview-close-btn');
 
-    const styledHtml = `
-            <style>
-                #preview-content { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: black; }
-                #preview-content table { border-collapse: collapse; width: 100%; }
-                #preview-content td, #preview-content th { border: 1px solid #dddddd; text-align: left; padding: 8px; }
-                #preview-content img { max-width: 100%; height: auto; }
-                #preview-content a { color: #0000ee; text-decoration: underline; }
-            </style>
-            ${html}
-        `;
-    previewContent.innerHTML = styledHtml;
+    const STYLE_ID = 'word-to-pdf-preview-style';
+    if (!document.getElementById(STYLE_ID)) {
+      const styleEl = document.createElement('style');
+      styleEl.id = STYLE_ID;
+      styleEl.textContent = `
+        #preview-content { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: black; }
+        #preview-content table { border-collapse: collapse; width: 100%; }
+        #preview-content td, #preview-content th { border: 1px solid #dddddd; text-align: left; padding: 8px; }
+        #preview-content img { max-width: 100%; height: auto; }
+        #preview-content a { color: #0000ee; text-decoration: underline; }
+      `;
+      document.head.appendChild(styleEl);
+    }
+    previewContent.innerHTML = DOMPurify.sanitize(html);
 
     const marginDiv = document.createElement('div');
     marginDiv.style.height = '100px';
@@ -77,7 +88,18 @@ export async function wordToPdf() {
       });
 
       await doc.html(previewContent, {
-        callback: function (doc: any) {
+        callback: function (doc: {
+          internal: { pageSize: { getHeight: () => number } };
+          link: (
+            x: number,
+            y: number,
+            w: number,
+            h: number,
+            opts: { url: string }
+          ) => void;
+          save: (name: string) => void;
+          setPage: (page: number) => void;
+        }) {
           const links = previewContent.querySelectorAll('a');
           const pageHeight = doc.internal.pageSize.getHeight();
           const containerRect = previewContent.getBoundingClientRect(); // Get container's position
@@ -134,7 +156,10 @@ export async function wordToPdf() {
     hideLoader();
     showAlert(
       'Preview Error',
-      `Could not generate a preview. The file may be corrupt or contain unsupported features. Error: ${e.message}`
+      trText(
+        'Could not generate a preview. The file may be corrupt or contain unsupported features. Error: {{message}}',
+        { message: e.message }
+      )
     );
   }
 }

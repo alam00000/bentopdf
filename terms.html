@@ -3,121 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terms and Conditions - Bentopdf</title>
-    <link rel="icon" type="image/png" href="images/favicon.svg" />
+    <!-- Primary Meta Tags -->
+    <title>Terms and Conditions - Service Agreement | BentoPDF</title>
+    <meta
+      name="description"
+      content="BentoPDF terms of service. Free, client-side PDF tools with no file uploads. Read our terms and conditions."
+    />
+    <meta name="author" content="BentoPDF" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.bentopdf.com/terms" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.bentopdf.com/terms" />
+    <meta
+      property="og:title"
+      content="Terms and Conditions - Service Agreement | BentoPDF"
+    />
+    <meta
+      property="og:description"
+      content="BentoPDF terms of service. Free, client-side PDF tools with no file uploads. Read our terms and conditions."
+    />
+    <meta
+      property="og:image"
+      content="https://www.bentopdf.com/images/og-terms.png"
+    />
+    <meta property="og:site_name" content="BentoPDF" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Terms and Conditions - Service Agreement | BentoPDF"
+    />
+    <meta
+      name="twitter:description"
+      content="BentoPDF terms of service. Free, client-side PDF tools with no file uploads. Read our terms and conditions."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.bentopdf.com/images/twitter-terms.png"
+    />
+    <meta name="twitter:site" content="@BentoPDF" />
+
     <link href="/src/css/styles.css" rel="stylesheet" />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/images/favicon-192x192.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/images/favicon-512x512.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/images/apple-touch-icon.png"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
   </head>
+
   <body class="antialiased bg-gray-900 text-gray-300">
-    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-30">
-      <div class="container mx-auto px-4">
-        <div class="flex justify-between items-center h-16">
-          <div
-            class="flex-shrink-0 flex items-center cursor-pointer"
-            id="home-logo"
-          >
-            <img
-              src="images/favicon.svg"
-              alt="Bento PDF Logo"
-              class="h-8 w-8"
-            />
-            <span class="text-white font-bold text-xl ml-2">
-              <a href="index.html">BentoPDF</a>
-            </span>
-          </div>
-
-          <!-- Desktop Navigation -->
-          <div class="hidden md:flex items-center space-x-8">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="./about.html" class="nav-link">About</a>
-            <a href="./contact.html" class="nav-link">Contact</a>
-            <a href="index.html#tools-header" class="nav-link">All Tools</a>
-          </div>
-
-          <!-- Mobile Hamburger Button -->
-          <div class="md:hidden flex items-center">
-            <button
-              id="mobile-menu-button"
-              type="button"
-              class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 transition-colors"
-              aria-controls="mobile-menu"
-              aria-expanded="false"
-            >
-              <span class="sr-only">Open main menu</span>
-              <!-- Hamburger Icon -->
-              <svg
-                id="menu-icon"
-                class="block h-6 w-6"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-              <!-- Close Icon -->
-              <svg
-                id="close-icon"
-                class="hidden h-6 w-6"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile Menu Dropdown -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden bg-gray-800 border-t border-gray-700"
-      >
-        <div class="px-2 pt-2 pb-3 space-y-1 text-center">
-          <a href="index.html" class="mobile-nav-link">Home</a>
-          <a href="./about.html" class="mobile-nav-link">About</a>
-          <a href="./contact.html" class="mobile-nav-link">Contact</a>
-          <a href="index.html#tools-header" class="mobile-nav-link"
-            >All Tools</a
-          >
-        </div>
-      </div>
-    </nav>
+    {{> navbar }}
     <div id="app" class="container mx-auto p-4 md:p-8">
       <section class="max-w-4xl mx-auto py-12">
         <h1 class="text-4xl md:text-5xl font-bold text-center text-white mb-4">
           Terms and Conditions
         </h1>
-        <p class="text-center text-gray-500">
-          Last Updated: September 14, 2025
-        </p>
+        <p class="text-center text-gray-500">Last Updated: August 29, 2026</p>
 
         <div class="legal-content mt-12">
           <h2>1. Acceptance of Terms</h2>
           <p>
-            By accessing and using Bentopdf (the "Service"), you accept and
-            agree to be bound by the terms and provision of this agreement. If
+            By accessing and using BentoPDF (the "Service"), you accept and
+            agree to be bound by the terms and provisions of this agreement. If
             you do not agree to abide by these terms, please do not use this
             service.
           </p>
 
           <h2>2. Description of Service</h2>
           <p>
-            Bentopdf provides a suite of client-side tools for processing and
+            BentoPDF provides a suite of client-side tools for processing and
             manipulating Portable Document Format (PDF) files. All operations
             performed by the Service are executed locally within your web
             browser.
@@ -166,7 +144,7 @@
           <h2>5. Limitation of Liability</h2>
           <p>
             To the fullest extent permitted by applicable law, in no event shall
-            Bentopdf, its developers, or its affiliates be liable for any
+            BentoPDF, its developers, or its affiliates be liable for any
             indirect, incidental, special, consequential, or punitive damages,
             including but not limited to, loss of profits, data, use, goodwill,
             or other intangible losses, resulting from:
@@ -193,9 +171,9 @@
           <p>
             The visual interfaces, graphics, design, compilation, information,
             computer code, products, software, services, and all other elements
-            of the Service provided by Bentopdf are protected by intellectual
+            of the Service provided by BentoPDF are protected by intellectual
             property and other laws. All materials contained on the Service are
-            the property of Bentopdf or our third-party licensors.
+            the property of BentoPDF or our third-party licensors.
           </p>
 
           <h2>7. Governing Law</h2>
@@ -218,94 +196,101 @@
             If you have any questions about these Terms, please contact us at
             <a href="mailto:contact@bentopdf.com">contact@bentopdf.com</a>.
           </p>
+
+          <h2>10. Commercial License Terms</h2>
+          <p>
+            By purchasing a commercial license for BentoPDF, you acknowledge and
+            agree to the following:
+          </p>
+          <ul>
+            <li>
+              <strong>License Agreement:</strong> You have read and understood
+              the
+              <a href="licensing.html" class="text-indigo-400 hover:underline"
+                >Licensing Page</a
+              >
+              in its entirety before making your purchase.
+            </li>
+            <li>
+              <strong>Nature of License:</strong> You are purchasing a
+              commercial license for BentoPDF's open-source code, which grants
+              you the right to use the software in closed-source and proprietary
+              environments without the obligations of the AGPL-3.0 license.
+            </li>
+            <li>
+              <strong>License Scope:</strong>
+              <strong>The commercial license covers BentoPDF only.</strong> It
+              grants no rights to any other project, including
+              <a
+                href="https://github.com/alam00000/bentopdf-kura"
+                class="text-indigo-400 hover:underline"
+                target="_blank"
+                rel="noopener"
+                >Kura</a
+              >
+              and
+              <a
+                href="https://github.com/alam00000/bentopdf-hyper-compress"
+                class="text-indigo-400 hover:underline"
+                target="_blank"
+                rel="noopener"
+                >Hyper Compress</a
+              >, which are separate projects distributed under their own
+              licenses.
+            </li>
+            <li>
+              <strong>No License Key:</strong> BentoPDF does not use license
+              keys. Upon purchase, you receive a ZIP archive containing the
+              complete source code and binaries, identical to the publicly
+              available open-source repository.
+            </li>
+            <li>
+              <strong>No Refunds Policy:</strong>
+              <strong class="text-red-400"
+                >Under no circumstances shall a refund be made after
+                purchase.</strong
+              >
+              All sales are final. By completing a purchase, you acknowledge
+              that you have evaluated the software (which is freely available on
+              GitHub) and are satisfied with its functionality.
+            </li>
+            <li>
+              <strong>Third-Party Components:</strong> The commercial license
+              does not grant rights to use AGPL-licensed third-party components
+              (such as CPDF, PyMuPDF, and Ghostscript) in a closed-source
+              manner. You must comply with the AGPL v3 terms for these
+              components or obtain separate commercial licenses from their
+              respective vendors.
+            </li>
+            <li>
+              <strong>Unlimited Usage:</strong> The license permits use on an
+              unrestricted, unlimited number of devices, servers, and user
+              machines within your organization. There are no per-user,
+              per-machine, or per-seat limitations.
+            </li>
+          </ul>
+          <p>
+            For complete licensing details, please visit our
+            <a href="licensing.html" class="text-indigo-400 hover:underline"
+              >Licensing Page</a
+            >.
+          </p>
         </div>
       </section>
     </div>
 
-    <footer class="mt-16 border-t-2 border-gray-700 py-8">
-      <div class="container mx-auto px-4">
-        <div
-          class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left"
-        >
-          <div class="mb-8 md:mb-0">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <img
-                src="images/favicon.svg"
-                alt="BentoPDF Logo"
-                class="h-10 w-10 mr-3"
-              />
-              <span class="text-xl font-bold text-white">BentoPDF</span>
-            </div>
-            <p class="text-gray-400 text-sm">
-              &copy; 2025 BentoPDF. All rights reserved.
-            </p>
-          </div>
-          <div>
-            <h3 class="font-bold text-white mb-4">Company</h3>
-            <ul class="space-y-2 text-gray-400">
-              <li>
-                <a href="about.html" class="hover:text-indigo-400">About Us</a>
-              </li>
-              <li><a href="faq.html" class="hover:text-indigo-400">FAQ</a></li>
-              <li>
-                <a href="contact.html" class="hover:text-indigo-400"
-                  >Contact Us</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="font-bold text-white mb-4">Legal</h3>
-            <ul class="space-y-2 text-gray-400">
-              <li>
-                <a href="terms.html" class="hover:text-indigo-400"
-                  >Terms and Conditions</a
-                >
-              </li>
-              <li>
-                <a href="privacy.html" class="hover:text-indigo-400"
-                  >Privacy Policy</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="font-bold text-white mb-4">Follow Us</h3>
-            <div class="flex justify-center md:justify-start space-x-4">
-              <a
-                href="https://www.instagram.com/thebentopdf/"
-                class="text-gray-400 hover:text-indigo-400"
-              >
-                <i data-lucide="instagram"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/bentopdf/"
-                class="text-gray-400 hover:text-indigo-400"
-              >
-                <i data-lucide="linkedin"></i>
-              </a>
-              <a
-                href="https://x.com/BentoPDF"
-                class="text-gray-400 hover:text-indigo-400"
-              >
-                <svg
-                  class="w-6 h-6"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
-                  />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
+    {{> footer }}
     <script type="module" src="src/js/utils/lucide-init.ts"></script>
-
     <script type="module" src="src/js/mobileMenu.ts"></script>
+    <script type="module" src="src/js/main.ts"></script>
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TermsPage",
+        "name": "Terms and Conditions - Service Agreement | BentoPDF",
+        "url": "https://www.bentopdf.com/terms"
+      }
+    </script>
   </body>
 </html>
