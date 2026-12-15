@@ -226,6 +226,7 @@ Choose your platform:
 - [Vercel](/self-hosting/vercel)
 - [Netlify](/self-hosting/netlify)
 - [Cloudflare Pages](/self-hosting/cloudflare)
+- [![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/bentopdf)
 - [AWS S3 + CloudFront](/self-hosting/aws)
 - [Hostinger](/self-hosting/hostinger)
 - [Nginx](/self-hosting/nginx)
