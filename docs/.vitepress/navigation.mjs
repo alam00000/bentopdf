@@ -170,6 +170,7 @@ export const sidebar = {
       items: [
         { text: 'Overview', link: '/self-hosting/' },
         { text: 'Docker', link: '/self-hosting/docker' },
+        { text: 'Appdonia', link: '/self-hosting/appdonia' },
         { text: 'Vercel', link: '/self-hosting/vercel' },
         { text: 'Netlify', link: '/self-hosting/netlify' },
         { text: 'Cloudflare Pages', link: '/self-hosting/cloudflare' },
