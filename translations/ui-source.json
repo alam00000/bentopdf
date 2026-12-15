@@ -2028,12 +2028,6 @@
     ],
     "fileCount": 1
   },
-  "Could not create canvas context.": {
-    "files": [
-      "logic/posterize-page.ts"
-    ],
-    "fileCount": 1
-  },
   "Could not create comparison canvas context.": {
     "files": [
       "compare/engine/visual-diff.ts"
@@ -8785,6 +8779,12 @@
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": {
     "files": [
       "logic/organize-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "The overlap is too large for the selected page size.": {
+    "files": [
+      "utils/posterize.ts"
     ],
     "fileCount": 1
   },
