@@ -258,6 +258,7 @@ const init = async () => {
     'Rotate by Custom Degrees': 'tools:rotateCustom',
     'N-Up PDF': 'tools:nUpPdf',
     'Combine to Single Page': 'tools:combineToSinglePage',
+    'Inspect C2PA': 'tools:inspectC2pa',
     'View Metadata': 'tools:viewMetadata',
     'Edit Metadata': 'tools:editMetadata',
     'PDFs to ZIP': 'tools:pdfsToZip',

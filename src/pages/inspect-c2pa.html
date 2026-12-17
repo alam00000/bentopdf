@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Inspect C2PA Content Credentials in PDFs and Images | BentoPDF
+    </title>
+    <meta
+      name="description"
+      content="Inspect C2PA manifests, signatures and edit history locally in your browser. Download a JSON report or remove embedded credentials from JPEG, PNG and WebP copies."
+    />
+    <link rel="canonical" href="https://www.bentopdf.com/inspect-c2pa" />
+    <link href="/src/css/styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  </head>
+  <body class="antialiased bg-gray-900">
+    {{> navbar }}
+    <main class="min-h-screen py-12 px-4 text-gray-200">
+      <div
+        class="mx-auto max-w-3xl rounded-xl bg-gray-800 border border-gray-700 p-6 md:p-8 space-y-5"
+      >
+        <a
+          href="{{baseUrl}}"
+          class="inline-flex items-center gap-2 text-indigo-300 font-semibold"
+          ><i data-lucide="arrow-left"></i
+          ><span data-i18n="tools.backToTools">Back to Tools</span></a
+        >
+        <h1
+          class="text-2xl font-bold text-white"
+          data-i18n="tools:inspectC2pa.name"
+        >
+          Inspect C2PA
+        </h1>
+        <p data-credential-text="intro">
+          Read Content Credentials locally. No uploads, remote manifests or
+          online certificate checks.
+        </p>
+        <label
+          class="relative flex flex-col items-center text-center gap-2 border-2 border-dashed border-gray-600 hover:border-indigo-400 focus-within:border-indigo-400 rounded-xl p-8"
+        >
+          <i data-lucide="file-search" class="w-10 h-10 text-indigo-400"></i>
+          <strong data-credential-text="choose">Choose or drop one file</strong>
+          <span class="text-sm text-gray-300"
+            >PDF · JPEG · PNG · WebP · .c2pa (50 MiB)</span
+          >
+          <input
+            id="credential-file"
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.c2pa"
+            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          />
+        </label>
+        <div class="flex items-center justify-between gap-3">
+          <p id="status" role="status" class="font-semibold break-all"></p>
+          <button
+            id="clear"
+            hidden
+            class="text-indigo-300 underline"
+            data-credential-text="clear"
+          >
+            Clear
+          </button>
+        </div>
+        <section id="results" hidden class="space-y-4">
+          <p id="validation" class="rounded-lg bg-gray-900 p-4"></p>
+          <dl
+            id="fields"
+            class="grid sm:grid-cols-[10rem_1fr] gap-2 break-all"
+          ></dl>
+          <details>
+            <summary
+              class="cursor-pointer text-indigo-300"
+              data-credential-text="details"
+            >
+              Full manifest report
+            </summary>
+            <pre
+              id="json"
+              class="mt-3 overflow-auto max-h-80 bg-gray-900 p-4 text-sm"
+            ></pre>
+          </details>
+          <a
+            id="report"
+            class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-4 py-3 rounded-lg"
+            data-credential-text="download"
+            >Download JSON report</a
+          >
+          <p class="text-sm text-gray-300" data-credential-text="sensitive">
+            Reports can include personal information. Review before sharing.
+          </p>
+          <div class="border-t border-gray-600 pt-4">
+            <p id="limits" class="text-sm mb-3"></p>
+            <a
+              id="copy"
+              hidden
+              class="text-indigo-300 underline font-semibold"
+              data-credential-text="copy"
+              >Download a copy without the embedded manifest</a
+            >
+          </div>
+        </section>
+        <p class="text-sm text-gray-300" data-credential-text="caution">
+          Credentials describe recorded history. Their presence or absence
+          cannot prove that content is true or AI-generated. Only JPEG, PNG and
+          WebP copies support removal.
+        </p>
+      </div>
+    </main>
+    {{> footer }}
+    <script type="module" src="/src/js/utils/lucide-init.ts"></script>
+    <script type="module" src="/src/js/utils/simple-mode-footer.ts"></script>
+    <script type="module" src="/src/js/logic/inspect-c2pa-page.ts"></script>
+    <script type="module" src="/src/js/mobileMenu.ts"></script>
+    <script type="module" src="/src/js/main.ts"></script>
+  </body>
+</html>

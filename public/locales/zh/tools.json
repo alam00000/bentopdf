@@ -719,6 +719,10 @@
     "name": "合并为单页",
     "subtitle": "将所有页面拼接成一个连续的滚动页面。"
   },
+  "inspectC2pa": {
+    "name": "检查 C2PA",
+    "subtitle": "查看内容凭证，移除图像中嵌入的清单。"
+  },
   "viewMetadata": {
     "name": "查看元数据",
     "subtitle": "检查 PDF 的隐藏属性。"

@@ -719,6 +719,10 @@
     "name": "Combina en una única pàgina",
     "subtitle": "Uneix totes les pàgines en una sola pàgina contínua."
   },
+  "inspectC2pa": {
+    "name": "Inspecciona C2PA",
+    "subtitle": "Consulta les credencials de contingut i elimina els manifests incrustats de les imatges."
+  },
   "viewMetadata": {
     "name": "Visualitza les metadades",
     "subtitle": "Consulta les propietats ocultes del PDF."
