@@ -180,6 +180,12 @@
     ],
     "fileCount": 1
   },
+  "A copy without the embedded manifest could not be verified. No image was exported.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "A field named \"{{fieldName}}\" already exists. Please rename this field to use a unique name before downloading.": {
     "files": [
       "logic/form-creator.ts"
@@ -1160,6 +1166,12 @@
     ],
     "fileCount": 1
   },
+  "C2PA manifest found": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "CBZ to PDF": {
     "files": [
       "workflow/nodes/registry.ts"
@@ -1265,6 +1277,12 @@
     ],
     "fileCount": 1
   },
+  "Certificate issuer": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Certificate unlocked": {
     "files": [
       "logic/pdf-workflow-page.ts"
@@ -1319,9 +1337,21 @@
     ],
     "fileCount": 1
   },
+  "Choose or drop one file": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Cleanup": {
     "files": [
       "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Clear": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -2161,6 +2191,12 @@
     ],
     "fileCount": 1
   },
+  "Could not read the file or its credentials. The result is inconclusive.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Could not read the timestamp token": {
     "files": [
       "logic/validate-signature-pdf.ts"
@@ -2313,6 +2349,12 @@
   "Creator": {
     "files": [
       "workflow/nodes/edit-metadata-node.ts"
+    ],
+    "fileCount": 1
+  },
+  "Credentials describe recorded history. Their presence or absence cannot prove that content is true or AI-generated. Only JPEG, PNG and WebP copies support removal.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -2561,6 +2603,12 @@
     ],
     "fileCount": 1
   },
+  "Diagnostics": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Digest Algorithm:": {
     "files": [
       "logic/validate-signature-pdf-page.ts"
@@ -2644,6 +2692,18 @@
   "Download Edited PDF": {
     "files": [
       "logic/edit-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Download JSON report": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Download a copy without the embedded manifest": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -3002,6 +3062,12 @@
   "Export failed": {
     "files": [
       "logic/sign-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "External manifest referenced. Its location was not contacted.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -3707,6 +3773,12 @@
     ],
     "fileCount": 1
   },
+  "File exceeds 50 MiB.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "File exists but could not be read. Check CORS configuration.": {
     "files": [
       "utils/wasm-provider.ts"
@@ -4002,6 +4074,12 @@
   "Full Coverage": {
     "files": [
       "logic/validate-signature-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Full manifest report": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -4476,6 +4554,30 @@
   "Insert blank pages after this page number": {
     "files": [
       "logic/pdf-workflow-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Inspecting locally…": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Inspection failed. Try again with a supported file.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Inspection only. Rewriting a PDF can invalidate document signatures.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Integrity checks passed. The local reader could not establish trust in the signer.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -5058,6 +5160,12 @@
     ],
     "fileCount": 2
   },
+  "Local checks passed and the signer is trusted by the local reader. Revocation was not checked online.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Location": {
     "files": [
       "logic/validate-signature-pdf-page.ts",
@@ -5543,6 +5651,12 @@
   "No embedded images were found in the selected PDF(s).": {
     "files": [
       "logic/extract-images-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "No embedded manifest detected. Encrypted files or unsupported structures may hide credentials.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -7271,6 +7385,12 @@
     ],
     "fileCount": 1
   },
+  "Read Content Credentials locally. No uploads, remote manifests or online certificate checks.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Read Only": {
     "files": [
       "logic/form-creator.ts"
@@ -7335,6 +7455,12 @@
       "workflow/nodes/digital-sign-node.ts"
     ],
     "fileCount": 2
+  },
+  "Recorded actions": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
   },
   "Red": {
     "files": [
@@ -7591,6 +7717,12 @@
     ],
     "fileCount": 1
   },
+  "Removing the manifest breaks the provenance chain. The copy keeps the original image data and may still contain EXIF, XMP, watermarks or external references.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Removing {{length}} blank page(s)...": {
     "files": [
       "logic/remove-blank-pages-page.ts"
@@ -7676,6 +7808,12 @@
   "Replaced \"{{beforeText}}\" with \"{{afterText}}\"": {
     "files": [
       "compare/worker-api.ts"
+    ],
+    "fileCount": 1
+  },
+  "Reports can include personal information. Review before sharing.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -8108,6 +8246,18 @@
     ],
     "fileCount": 1
   },
+  "Signer": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Signing time": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Simple (1, 2, 3)": {
     "files": [
       "workflow/nodes/control-specs.ts"
@@ -8165,6 +8315,12 @@
   "Smaller files, but only readers with Brotli support can open them, such as Firefox, MuPDF 1.26+ and Ghostscript 10.06+.": {
     "files": [
       "logic/compress-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Software": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -8298,6 +8454,12 @@
   "Spreadsheets": {
     "files": [
       "logic/pdf-workflow-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "Standalone manifest. Its link to the original file cannot be verified here.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },
@@ -8879,6 +9041,12 @@
     ],
     "fileCount": 1
   },
+  "This file is itself a manifest. There is no image to clean.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "This file is not a valid PDF.": {
     "files": [
       "utils/compress.ts"
@@ -9260,6 +9428,12 @@
     ],
     "fileCount": 1
   },
+  "Unrecognized file. Choose a PDF, JPEG, PNG, WebP or .c2pa file.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
+    ],
+    "fileCount": 1
+  },
   "Unresolved optional content reference": {
     "files": [
       "utils/sanitize.ts"
@@ -9545,6 +9719,12 @@
   "Validating...": {
     "files": [
       "utils/password-prompt.ts"
+    ],
+    "fileCount": 1
+  },
+  "Validation failed or is incomplete. Treat claims as unverified. See the report for details.": {
+    "files": [
+      "logic/inspect-c2pa-page.ts"
     ],
     "fileCount": 1
   },

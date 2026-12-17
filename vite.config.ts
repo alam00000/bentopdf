@@ -915,6 +915,7 @@ export default defineConfig(({ command }) => {
             __dirname,
             'src/pages/combine-single-page.html'
           ),
+          'inspect-c2pa': resolve(__dirname, 'src/pages/inspect-c2pa.html'),
           'view-metadata': resolve(__dirname, 'src/pages/view-metadata.html'),
           'edit-metadata': resolve(__dirname, 'src/pages/edit-metadata.html'),
           'pdf-to-zip': resolve(__dirname, 'src/pages/pdf-to-zip.html'),

@@ -719,6 +719,10 @@
     "name": "Combina in una pagina",
     "subtitle": "Unisci tutte le pagine in un'unica pagina continua."
   },
+  "inspectC2pa": {
+    "name": "Ispeziona C2PA",
+    "subtitle": "Leggi le credenziali del contenuto e rimuovi i manifest incorporati nelle immagini."
+  },
   "viewMetadata": {
     "name": "Visualizza metadati",
     "subtitle": "Ispeziona le proprietà nascoste del tuo PDF."
