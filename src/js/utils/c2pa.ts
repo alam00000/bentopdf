@@ -17,12 +17,15 @@ export function sniffFormat(bytes: Uint8Array) {
 
 // JUMBF superbox with the C2PA manifest store content type UUID.
 function isStore(data: Uint8Array, start: number, end: number) {
+  // LBox = 1 inserts an eight-byte XLBox before the description box.
+  const headerSize = matches(data, start, '\x00\x00\x00\x01') ? 16 : 8;
+  const description = start + headerSize;
   return (
-    end - start >= 32 &&
+    end - description >= 24 &&
     matches(data, start + 4, 'jumb') &&
     matches(
       data,
-      start + 12,
+      description + 4,
       'jumdc2pa\x00\x11\x00\x10\x80\x00\x00\xaa\x008\x9bq'
     )
   );

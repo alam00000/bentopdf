@@ -71,6 +71,20 @@ describe('local C2PA inspection', () => {
     expect(sniffFormat(Uint8Array.from(ascii('C2PA')))).toBeNull();
   });
 
+  it('recognizes extended standalone headers only with a complete C2PA UUID', () => {
+    const extended = new Uint8Array(store.length + 8);
+    const view = new DataView(extended.buffer);
+    view.setUint32(0, 1);
+    extended.set(ascii('jumb'), 4);
+    view.setBigUint64(8, BigInt(extended.length));
+    extended.set(store.slice(8), 16);
+
+    expect(sniffFormat(extended)).toBe('application/c2pa');
+    expect(sniffFormat(extended.subarray(0, 39))).toBeNull();
+    extended[39] ^= 1;
+    expect(sniffFormat(extended)).toBeNull();
+  });
+
   it('retains unrelated JPEG APP11 segments, scan bytes and the original', () => {
     const prefix = [255, 216, ...segment(1, ascii('other data'))];
     const scan = [255, 218, 0, 2, 255, 217];
