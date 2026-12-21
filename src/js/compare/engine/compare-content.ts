@@ -109,7 +109,13 @@ function formatAnnotationDescription(
 }
 
 function annotationKey(ann: CompareAnnotation): string {
-  return `${ann.subtype}|${ann.contents}|${ann.title}|${Math.round(ann.rect.x)},${Math.round(ann.rect.y)}`;
+  return JSON.stringify([
+    ann.subtype,
+    ann.contents,
+    ann.title,
+    Math.round(ann.rect.x),
+    Math.round(ann.rect.y),
+  ]);
 }
 
 export function diffImages(

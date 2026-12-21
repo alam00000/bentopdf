@@ -99,6 +99,22 @@ describe('compare annotation extraction', () => {
     ]);
   });
 
+  it('keeps contents and author apart when they contain the separator', async () => {
+    const note = (contents: string, author: string) => ({
+      subtype: 'Text',
+      rect: [100, 600, 124, 624],
+      contentsObj: { str: contents, dir: 'ltr' },
+      titleObj: { str: author, dir: 'ltr' },
+    });
+    const left = await model([note('a|b', 'c')]);
+    const right = await model([note('a', 'b|c')]);
+
+    const result = comparePageModels(left, right);
+
+    expect(result.status).toBe('changed');
+    expect(result.categorySummary.annotation).toBe(2);
+  });
+
   it('reports no change for an identical sticky note', async () => {
     const note = {
       subtype: 'Text',
