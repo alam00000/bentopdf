@@ -97,6 +97,12 @@ describe('compare annotation extraction', () => {
       'added',
       'removed',
     ]);
+    const removed = result.changes.find((change) => change.type === 'removed');
+    const added = result.changes.find((change) => change.type === 'added');
+    expect(removed?.beforeText).toBe('Same comment (Alice)');
+    expect(removed?.description).toContain('Same comment (Alice)');
+    expect(added?.afterText).toBe('Same comment (Carol)');
+    expect(added?.description).toContain('Same comment (Carol)');
   });
 
   it('keeps contents and author apart when they contain the separator', async () => {
