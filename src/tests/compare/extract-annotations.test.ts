@@ -78,4 +78,36 @@ describe('compare annotation extraction', () => {
       ])
     );
   });
+
+  it('detects a sticky note whose only change is the author', async () => {
+    const note = (author: string) => ({
+      subtype: 'Text',
+      rect: [100, 600, 124, 624],
+      contentsObj: { str: 'Same comment', dir: 'ltr' },
+      titleObj: { str: author, dir: 'ltr' },
+    });
+    const left = await model([note('Alice')]);
+    const right = await model([note('Carol')]);
+
+    const result = comparePageModels(left, right);
+
+    expect(result.status).toBe('changed');
+    expect(result.categorySummary.annotation).toBe(2);
+    expect(result.changes.map((change) => change.type).sort()).toEqual([
+      'added',
+      'removed',
+    ]);
+  });
+
+  it('reports no change for an identical sticky note', async () => {
+    const note = {
+      subtype: 'Text',
+      rect: [100, 600, 124, 624],
+      contentsObj: { str: 'Same comment', dir: 'ltr' },
+      titleObj: { str: 'Alice', dir: 'ltr' },
+    };
+    const result = comparePageModels(await model([note]), await model([note]));
+
+    expect(result.categorySummary.annotation ?? 0).toBe(0);
+  });
 });
