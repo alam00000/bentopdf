@@ -719,6 +719,10 @@
     "name": "Gabung ke Halaman Tunggal",
     "subtitle": "Jahit semua halaman menjadi satu gulungan berkelanjutan."
   },
+  "inspectC2pa": {
+    "name": "Periksa C2PA",
+    "subtitle": "Baca kredensial konten dan hapus manifes yang tertanam dalam gambar."
+  },
   "viewMetadata": {
     "name": "Lihat Metadata",
     "subtitle": "Periksa properti tersembunyi PDF Anda."

@@ -719,6 +719,10 @@
     "name": "Combiner en une seule page",
     "subtitle": "Assembler toutes les pages en un défilement continu."
   },
+  "inspectC2pa": {
+    "name": "Inspecter les données C2PA",
+    "subtitle": "Lire les identifiants de contenu et retirer les manifestes intégrés aux images."
+  },
   "viewMetadata": {
     "name": "Afficher les métadonnées",
     "subtitle": "Consulter les propriétés internes du PDF."

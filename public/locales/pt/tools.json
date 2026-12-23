@@ -719,6 +719,10 @@
     "name": "Combinar em página única",
     "subtitle": "Costure todas as páginas em um único fluxo contínuo."
   },
+  "inspectC2pa": {
+    "name": "Inspecionar C2PA",
+    "subtitle": "Consulte as credenciais de conteúdo e remova manifestos incorporados nas imagens."
+  },
   "viewMetadata": {
     "name": "Ver metadados",
     "subtitle": "Inspecione as propriedades ocultas do seu PDF."

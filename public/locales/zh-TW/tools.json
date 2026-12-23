@@ -719,6 +719,10 @@
     "name": "合併為單一頁面",
     "subtitle": "將所有頁面拼接成一個可連續捲動的頁面。"
   },
+  "inspectC2pa": {
+    "name": "檢查 C2PA",
+    "subtitle": "查看內容憑證，移除影像中嵌入的資訊清單。"
+  },
   "viewMetadata": {
     "name": "檢視中繼資料",
     "subtitle": "檢查 PDF 中的隱藏屬性。"

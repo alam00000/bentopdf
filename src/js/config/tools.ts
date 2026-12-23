@@ -675,6 +675,13 @@ const baseCategories = [
         subtitle: 'Stitch all pages into one continuous scroll.',
       },
       {
+        href: import.meta.env.BASE_URL + 'inspect-c2pa.html',
+        name: 'Inspect C2PA',
+        icon: 'ph-seal-check',
+        subtitle:
+          'Read Content Credentials and remove embedded manifests from images.',
+      },
+      {
         href: import.meta.env.BASE_URL + 'view-metadata.html',
         name: 'View Metadata',
         icon: 'ph-info',
