@@ -129,6 +129,7 @@ export interface PyMuPDFTextToPdfOptions {
 export interface PyMuPDFDeskewOptions {
   threshold?: number;
   dpi?: number;
+  pages?: number[];
 }
 
 export interface PyMuPDFInstance {
