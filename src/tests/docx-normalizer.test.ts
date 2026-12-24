@@ -30,6 +30,7 @@ import {
   normalizeDocxForWord,
   normalizeSettingsXml,
   stripIllegalXmlChars,
+  stripIllegalXmlLiteralChars,
 } from '../js/utils/docx-normalizer';
 import { PdfToDocxNode } from '../js/workflow/nodes/pdf-to-docx-node';
 
@@ -186,6 +187,10 @@ describe('stripIllegalXmlChars', () => {
   it('removes XML 1.0 forbidden control chars and numeric entities while keeping whitespace', () => {
     const input = 'A\u0000B\u0007C&#7;D&#x0B;E\tF\nG\rH\uFFFEI\uFFFF';
     expect(stripIllegalXmlChars(input)).toBe('ABCDE\tF\nG\rHI');
+  });
+
+  it('removes forbidden literal chars without stripping XML entity syntax from plain text', () => {
+    expect(stripIllegalXmlLiteralChars('A&#7;B\u0007C')).toBe('A&#7;BC');
   });
 });
 
@@ -382,6 +387,78 @@ describe('OOXML normalizers', () => {
     expect(
       coreDoc.getElementsByTagName('dcterms:modified')[0].textContent
     ).toBe('2026-12-24T01:30:45Z');
+  });
+
+  it('inserts missing w:zoom after existing w:view and reorders misplaced w:zoom', () => {
+    const viewOnlyXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:view w:val="web"/>
+  <w:defaultTabStop w:val="720"/>
+</w:settings>`;
+    const viewOnlyDoc = parseStrictXml(normalizeSettingsXml(viewOnlyXml));
+    const viewOnlyOrder = Array.from(viewOnlyDoc.documentElement.children).map(
+      (el) => el.localName
+    );
+    expect(viewOnlyOrder.indexOf('view')).toBe(0);
+    expect(viewOnlyOrder.indexOf('zoom')).toBe(1);
+    expect(viewOnlyOrder.indexOf('defaultTabStop')).toBe(2);
+    expect(
+      viewOnlyDoc
+        .getElementsByTagNameNS(W_NS, 'view')[0]
+        .getAttributeNS(W_NS, 'val')
+    ).toBe('print');
+    expect(
+      viewOnlyDoc
+        .getElementsByTagNameNS(W_NS, 'zoom')[0]
+        .getAttributeNS(W_NS, 'percent')
+    ).toBe('100');
+
+    const reversedXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:zoom w:percent="120"/>
+  <w:view w:val="normal"/>
+</w:settings>`;
+    const reversedDoc = parseStrictXml(normalizeSettingsXml(reversedXml));
+    const reversedOrder = Array.from(reversedDoc.documentElement.children).map(
+      (el) => el.localName
+    );
+    expect(reversedOrder.indexOf('view')).toBeLessThan(
+      reversedOrder.indexOf('zoom')
+    );
+  });
+
+  it('inserts missing w:compat before CT_Settings schema successors', () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml">
+  <w:defaultTabStop w:val="720"/>
+  <w:rsids><w:rsidRoot w:val="00112233"/></w:rsids>
+  <m:mathPr/>
+  <w:decimalSymbol w:val="."/>
+  <w14:docId w14:val="12345678"/>
+</w:settings>`;
+    const doc = parseStrictXml(normalizeSettingsXml(xml));
+    const order = Array.from(doc.documentElement.children).map(
+      (el) => el.localName
+    );
+    expect(order.indexOf('defaultTabStop')).toBeLessThan(
+      order.indexOf('compat')
+    );
+    expect(order.indexOf('compat')).toBeLessThan(order.indexOf('rsids'));
+    expect(order.indexOf('rsids')).toBeLessThan(order.indexOf('mathPr'));
+    expect(order.indexOf('mathPr')).toBeLessThan(
+      order.indexOf('decimalSymbol')
+    );
+    expect(order.indexOf('decimalSymbol')).toBeLessThan(order.indexOf('docId'));
+  });
+
+  it('preserves literal entity-like text in dc:title while stripping control characters', () => {
+    const normalized = normalizeCorePropsXml(LEGACY_CORE_XML, {
+      title: 'A&#7;B\u0007',
+      now: new Date('2026-12-24T01:30:45.000Z'),
+    });
+    expect(normalized).toContain('<dc:title>A&amp;#7;B</dc:title>');
+    const doc = parseStrictXml(normalized);
+    expect(doc.getElementsByTagName('dc:title')[0].textContent).toBe('A&#7;B');
   });
 
   it('returns the original blob unchanged for invalid non-ZIP input', async () => {

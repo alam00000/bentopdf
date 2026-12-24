@@ -10,8 +10,29 @@ const XMLNS_NS = 'http://www.w3.org/2000/xmlns/';
 const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const W15_NS = 'http://schemas.microsoft.com/office/word/2012/wordml';
 const MC_NS = 'http://schemas.openxmlformats.org/markup-compatibility/2006';
+const M_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/math';
+const SL_NS = 'http://schemas.openxmlformats.org/schemaLibrary/2006/main';
+const MS_WORD_EXT_NS_PREFIX = 'http://schemas.microsoft.com/office/word/20';
 const WORD_COMPAT_URI = 'http://schemas.microsoft.com/office/word';
 const XML_DECL = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+
+const COMPAT_W_SUCCESSORS = new Set([
+  'docVars',
+  'rsids',
+  'attachedSchema',
+  'themeFontLang',
+  'clrSchemeMapping',
+  'doNotIncludeSubdocsInStats',
+  'doNotAutoCompressPictures',
+  'forceUpgrade',
+  'captions',
+  'readModeInkLockDown',
+  'smartTagType',
+  'shapeDefaults',
+  'doNotEmbedSmartTags',
+  'decimalSymbol',
+  'listSeparator',
+]);
 
 const MODERN_COMPAT_SETTINGS: ReadonlyArray<readonly [string, string]> = [
   ['compatibilityMode', '15'],
@@ -80,6 +101,26 @@ function isValidXmlCodePoint(code: number): boolean {
 }
 
 /**
+ * Strips literal characters forbidden by XML 1.0 without interpreting entity syntax.
+ * Uses code-point iteration instead of control-character regex literals.
+ */
+export function stripIllegalXmlLiteralChars(text: string): string {
+  let result = '';
+  for (let i = 0; i < text.length; ) {
+    const code = text.codePointAt(i);
+    if (code === undefined) {
+      break;
+    }
+    const step = code > 0xffff ? 2 : 1;
+    if (isValidXmlCodePoint(code)) {
+      result += text.slice(i, i + step);
+    }
+    i += step;
+  }
+  return result;
+}
+
+/**
  * Strips characters and numeric character references forbidden by XML 1.0.
  * Uses code-point iteration instead of control-character regex literals.
  */
@@ -94,23 +135,7 @@ export function stripIllegalXmlChars(xml: string): string {
       return isValidXmlCodePoint(code) ? match : '';
     });
 
-  let result = '';
-  for (let i = 0; i < withoutBadRefs.length; ) {
-    const code = withoutBadRefs.codePointAt(i);
-    if (code === undefined) {
-      break;
-    }
-    const step = code > 0xffff ? 2 : 1;
-    if (
-      (code >= 0x20 || code === 0x09 || code === 0x0a || code === 0x0d) &&
-      code !== 0xfffe &&
-      code !== 0xffff
-    ) {
-      result += withoutBadRefs.slice(i, i + step);
-    }
-    i += step;
-  }
-  return result;
+  return stripIllegalXmlLiteralChars(withoutBadRefs);
 }
 
 function parseXml(xml: string): Document | null {
@@ -264,6 +289,36 @@ function ensureW15Namespace(root: Element): void {
   }
 }
 
+function findFirstCompatSuccessor(root: Element): Element | null {
+  for (let i = 0; i < root.children.length; i += 1) {
+    const child = root.children[i];
+    if (isWElement(child) && COMPAT_W_SUCCESSORS.has(child.localName)) {
+      return child;
+    }
+    if (
+      child.localName === 'mathPr' &&
+      (child.namespaceURI === M_NS ||
+        (!child.namespaceURI && child.tagName === 'm:mathPr'))
+    ) {
+      return child;
+    }
+    if (
+      child.localName === 'schemaLibrary' &&
+      (child.namespaceURI === SL_NS ||
+        (!child.namespaceURI && child.tagName === 'sl:schemaLibrary'))
+    ) {
+      return child;
+    }
+    if (
+      child.namespaceURI !== null &&
+      child.namespaceURI.startsWith(MS_WORD_EXT_NS_PREFIX)
+    ) {
+      return child;
+    }
+  }
+  return null;
+}
+
 /**
  * Normalizes `word/settings.xml` to modern Word (2013+) print view and schema-valid zoom.
  */
@@ -276,7 +331,20 @@ export function normalizeSettingsXml(xml: string): string {
   ensureW15Namespace(root);
 
   const writeProtection = findDirectWChild(root, 'writeProtection');
+  let view = findDirectWChild(root, 'view');
   let zoom = findDirectWChild(root, 'zoom');
+
+  // CT_Settings requires <w:view> before <w:zoom>.
+  if (view) {
+    setWAttr(view, 'val', 'print');
+  } else {
+    view = doc.createElementNS(W_NS, 'w:view');
+    setWAttr(view, 'val', 'print');
+    const viewRef =
+      zoom ?? (writeProtection ? writeProtection.nextSibling : root.firstChild);
+    root.insertBefore(view, viewRef);
+  }
+
   if (zoom) {
     const val = getWAttr(zoom, 'val');
     const percent = getWAttr(zoom, 'percent');
@@ -287,29 +355,20 @@ export function normalizeSettingsXml(xml: string): string {
     if (!POSITIVE_INT_RE.test(percentTrimmed) || Number(percentTrimmed) <= 0) {
       setWAttr(zoom, 'percent', '100');
     }
+    const children = Array.from(root.children);
+    if (children.indexOf(zoom) < children.indexOf(view)) {
+      root.insertBefore(view, zoom);
+    }
   } else {
     zoom = doc.createElementNS(W_NS, 'w:zoom');
     setWAttr(zoom, 'percent', '100');
-    const refNode = writeProtection
-      ? writeProtection.nextSibling
-      : root.firstChild;
-    root.insertBefore(zoom, refNode);
-  }
-
-  // CT_Settings requires <w:view> before <w:zoom>.
-  let view = findDirectWChild(root, 'view');
-  if (view) {
-    setWAttr(view, 'val', 'print');
-  } else {
-    view = doc.createElementNS(W_NS, 'w:view');
-    setWAttr(view, 'val', 'print');
-    root.insertBefore(view, zoom);
+    root.insertBefore(zoom, view.nextSibling);
   }
 
   let compat = findDirectWChild(root, 'compat');
   if (!compat) {
     compat = doc.createElementNS(W_NS, 'w:compat');
-    root.appendChild(compat);
+    root.insertBefore(compat, findFirstCompatSuccessor(root));
   }
 
   const existingSettings = findDirectWChildren(compat, 'compatSetting');
@@ -611,10 +670,12 @@ export function normalizeCorePropsXml(
     description.textContent = '';
   }
 
-  const titleValue = options?.title?.trim();
+  const titleValue = options?.title
+    ? stripIllegalXmlLiteralChars(options.title).trim()
+    : '';
   const titleEl = findFirstByLocalName(root, 'title');
   if (titleValue && titleEl && !titleEl.textContent?.trim()) {
-    titleEl.textContent = stripIllegalXmlChars(titleValue);
+    titleEl.textContent = titleValue;
   }
 
   const created = findFirstByLocalName(root, 'created');
