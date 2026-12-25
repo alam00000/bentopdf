@@ -108,6 +108,31 @@ function getPageAnnotationRefs(
     .filter((entry): entry is PDFRef => entry instanceof PDFRef);
 }
 
+function pruneInvalidFieldRefs(
+  pdfDoc: PDFDocument,
+  array: PDFArray,
+  visited: Set<PDFDict>
+): void {
+  for (let idx = array.size() - 1; idx >= 0; idx -= 1) {
+    const dict = pdfDoc.context.lookup(array.get(idx));
+    if (!(dict instanceof PDFDict)) {
+      array.remove(idx);
+      continue;
+    }
+    if (visited.has(dict)) continue;
+    visited.add(dict);
+
+    const kids = dict.lookupMaybe(PDFName.of('Kids'), PDFArray);
+    if (kids) pruneInvalidFieldRefs(pdfDoc, kids, visited);
+  }
+}
+
+export function removeInvalidFormFieldRefs(pdfDoc: PDFDocument): void {
+  const acroForm = pdfDoc.catalog.lookupMaybe(PDFName.of('AcroForm'), PDFDict);
+  const fields = acroForm?.lookupMaybe(PDFName.of('Fields'), PDFArray);
+  if (fields) pruneInvalidFieldRefs(pdfDoc, fields, new Set());
+}
+
 export function resolveWidgetPageIndex(
   pdfDoc: PDFDocument,
   widget: PDFWidgetAnnotation

@@ -3,6 +3,7 @@ import {
   PDFArray,
   PDFDocument,
   PDFName,
+  PDFNull,
   PDFRadioGroup,
   PDFRef,
   PDFString,
@@ -10,7 +11,10 @@ import {
   PDFWidgetAnnotation,
   rgb,
 } from 'pdf-lib';
-import { extractExistingFields } from '../js/logic/form-creator-extraction.ts';
+import {
+  extractExistingFields,
+  removeInvalidFormFieldRefs,
+} from '../js/logic/form-creator-extraction.ts';
 import type { ExtractedFieldLike } from '@/types';
 
 const FORM_CREATOR_SCALE = 1.333;
@@ -443,5 +447,27 @@ describe('form creator extraction regression', () => {
     expect(pdfY).toBeCloseTo(originalRect.y, 0);
     expect(pdfW).toBeCloseTo(originalRect.width, 0);
     expect(pdfH).toBeCloseTo(originalRect.height, 0);
+  });
+
+  it('keeps valid fields when the field tree holds refs to null objects', async () => {
+    const { pdfDoc, page1Field } = await buildTwoPageTextFieldPdf();
+    const fields = pdfDoc.getForm().acroForm.Fields()!;
+    fields.push(pdfDoc.context.register(PDFNull));
+    page1Field.acroField.dict.set(
+      PDFName.of('Kids'),
+      pdfDoc.context.obj([
+        pdfDoc.context.getObjectRef(page1Field.acroField.getWidgets()[0].dict)!,
+        pdfDoc.context.register(PDFNull),
+      ])
+    );
+
+    removeInvalidFormFieldRefs(pdfDoc);
+
+    expect(fields.size()).toBe(2);
+    expect(
+      extractFieldsForTest(pdfDoc)
+        .map((field) => field.name)
+        .sort()
+    ).toEqual(['page1TextField', 'page2TextField']);
   });
 });
