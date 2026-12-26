@@ -470,4 +470,19 @@ describe('form creator extraction regression', () => {
         .sort()
     ).toEqual(['page1TextField', 'page2TextField']);
   });
+
+  it('leaves a widget whose /Kids is not an array alone', async () => {
+    const { pdfDoc, page1Field } = await buildTwoPageTextFieldPdf();
+    const widget = page1Field.acroField.getWidgets()[0];
+    widget.dict.set(PDFName.of('Kids'), pdfDoc.context.obj(7));
+
+    expect(() => removeInvalidFormFieldRefs(pdfDoc)).not.toThrow();
+
+    expect(pdfDoc.getForm().acroForm.Fields()!.size()).toBe(2);
+    expect(
+      extractFieldsForTest(pdfDoc)
+        .map((field) => field.name)
+        .sort()
+    ).toEqual(['page1TextField', 'page2TextField']);
+  });
 });

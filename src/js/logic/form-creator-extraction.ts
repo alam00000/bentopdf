@@ -122,8 +122,8 @@ function pruneInvalidFieldRefs(
     if (visited.has(dict)) continue;
     visited.add(dict);
 
-    const kids = dict.lookupMaybe(PDFName.of('Kids'), PDFArray);
-    if (kids) pruneInvalidFieldRefs(pdfDoc, kids, visited);
+    const kids = pdfDoc.context.lookup(dict.get(PDFName.of('Kids')));
+    if (kids instanceof PDFArray) pruneInvalidFieldRefs(pdfDoc, kids, visited);
   }
 }
 
