@@ -4,6 +4,7 @@ import { pdfSocket } from '../sockets';
 import type { SocketData } from '../types';
 import { requirePdfInput, processBatch } from '../types';
 import { loadPyMuPDF } from '../../utils/pymupdf-loader.js';
+import { deskewPdfInBatches } from '../../utils/deskew.js';
 import { loadPdfDocument } from '../../utils/load-pdf-document.js';
 
 export class DeskewNode extends BaseWorkflowNode {
@@ -45,7 +46,7 @@ export class DeskewNode extends BaseWorkflowNode {
         const blob = new Blob([new Uint8Array(input.bytes)], {
           type: 'application/pdf',
         });
-        const { pdf: resultPdf } = await pymupdf.deskewPdf(blob, {
+        const { pdf: resultPdf } = await deskewPdfInBatches(pymupdf, blob, {
           threshold,
           dpi,
         });
