@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "이 문서에는 크기가 다른 페이지가 있습니다:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "이 문서에 아직 적용되지 않은 가림 표시가 1개 있습니다. 표시를 적용하기 전까지는 그 아래의 내용이 파일에 남아 있습니다. 모든 표시를 적용하고 다운로드할까요?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "이 문서에 아직 적용되지 않은 가림 표시가 {{count}}개 있습니다. 표시를 적용하기 전까지는 그 아래의 내용이 파일에 남아 있습니다. 모든 표시를 적용하고 다운로드할까요?",
+  "This document is too large or complex to convert in the browser.": "이 문서는 너무 크거나 복잡하여 브라우저에서 변환할 수 없습니다.",
   "This feature requires {{name}} to be configured.": "이 기능을 사용하려면 {{name}}을(를) 설정해야 합니다.",
   "This file is not a valid PDF.": "올바른 PDF 파일이 아닙니다.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "이 모듈은 AGPL-3.0 라이선스로 제공됩니다. 설정하면 해당 라이선스 조건에 동의하는 것으로 간주됩니다.",

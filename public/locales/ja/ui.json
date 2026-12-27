@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "このドキュメントには、サイズの異なるページが含まれています:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "このドキュメントには、まだ適用されていない墨消しマークが 1 個あります。マークを適用するまで、その下の内容はファイルに残ります。すべてのマークを適用してダウンロードしますか？",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "このドキュメントには、まだ適用されていない墨消しマークが {{count}} 個あります。マークを適用するまで、その下の内容はファイルに残ります。すべてのマークを適用してダウンロードしますか？",
+  "This document is too large or complex to convert in the browser.": "このドキュメントはサイズが大きすぎるか複雑すぎるため、ブラウザでは変換できません。",
   "This feature requires {{name}} to be configured.": "この機能を使用するには {{name}} の設定が必要です。",
   "This file is not a valid PDF.": "このファイルは有効なPDFではありません。",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "このモジュールはAGPL-3.0でライセンスされています。設定すると、そのライセンス条項に同意したことになります。",

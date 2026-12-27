@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Det här dokumentet innehåller sidor med olika mått:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumentet har 1 maskeringsmarkering som inte har tillämpats än. Tills en markering tillämpas finns innehållet under den kvar i filen. Vill du tillämpa alla markeringar och ladda ned?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumentet har {{count}} maskeringsmarkeringar som inte har tillämpats än. Tills en markering tillämpas finns innehållet under den kvar i filen. Vill du tillämpa alla markeringar och ladda ned?",
+  "This document is too large or complex to convert in the browser.": "Det här dokumentet är för stort eller komplext för att konverteras i webbläsaren.",
   "This feature requires {{name}} to be configured.": "Den här funktionen kräver att {{name}} har konfigurerats.",
   "This file is not a valid PDF.": "Den här filen är inte en giltig PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Den här modulen är licensierad under AGPL-3.0. Genom att konfigurera den godkänner du dess licensvillkor.",

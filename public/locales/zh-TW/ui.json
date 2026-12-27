@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "此文件包含不同尺寸的頁面：",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "此文件有 1 個尚未套用的塗黑標記。在套用標記之前，其下方的內容仍保留在檔案中。要套用所有標記並下載嗎？",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "此文件有 {{count}} 個尚未套用的塗黑標記。在套用標記之前，其下方的內容仍保留在檔案中。要套用所有標記並下載嗎？",
+  "This document is too large or complex to convert in the browser.": "此文件過大或過於複雜，無法在瀏覽器中轉換。",
   "This feature requires {{name}} to be configured.": "此功能需要先設定 {{name}}。",
   "This file is not a valid PDF.": "此檔案不是有效的 PDF。",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "此模組採用 AGPL-3.0 授權。進行設定即表示您同意其授權條款。",

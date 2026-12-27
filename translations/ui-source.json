@@ -1174,9 +1174,10 @@
   },
   "CSV file is empty": {
     "files": [
-      "utils/csv-to-pdf.ts"
+      "utils/csv-to-pdf.ts",
+      "utils/csv-to-xlsx.ts"
     ],
-    "fileCount": 1
+    "fileCount": 2
   },
   "Cancel": {
     "files": [
@@ -8872,6 +8873,12 @@
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": {
     "files": [
       "logic/edit-pdf-page.ts"
+    ],
+    "fileCount": 1
+  },
+  "This document is too large or complex to convert in the browser.": {
+    "files": [
+      "utils/libreoffice-loader.ts"
     ],
     "fileCount": 1
   },

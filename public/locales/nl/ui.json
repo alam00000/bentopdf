@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Dit document bevat pagina's met verschillende afmetingen:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dit document bevat 1 redactiemarkering die nog niet is toegepast. Zolang een markering niet is toegepast, staat de inhoud eronder nog in het bestand. Alle markeringen toepassen en downloaden?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dit document bevat {{count}} redactiemarkeringen die nog niet zijn toegepast. Zolang een markering niet is toegepast, staat de inhoud eronder nog in het bestand. Alle markeringen toepassen en downloaden?",
+  "This document is too large or complex to convert in the browser.": "Dit document is te groot of te complex om in de browser te converteren.",
   "This feature requires {{name}} to be configured.": "Deze functie vereist dat {{name}} is geconfigureerd.",
   "This file is not a valid PDF.": "Dit bestand is geen geldige PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Deze module is gelicentieerd onder AGPL-3.0. Door hem te configureren ga je akkoord met de licentievoorwaarden.",

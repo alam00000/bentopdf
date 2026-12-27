@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "این سند شامل صفحه‌هایی با ابعاد متفاوت است:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "این سند ۱ علامت پنهان‌سازی دارد که هنوز اعمال نشده است. تا وقتی علامت اعمال نشود، محتوای زیر آن در فایل باقی می‌ماند. همهٔ علامت‌ها اعمال و دانلود شود؟",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "این سند {{count}} علامت پنهان‌سازی دارد که هنوز اعمال نشده‌اند. تا وقتی علامت اعمال نشود، محتوای زیر آن در فایل باقی می‌ماند. همهٔ علامت‌ها اعمال و دانلود شود؟",
+  "This document is too large or complex to convert in the browser.": "این سند برای تبدیل در مرورگر بیش از حد بزرگ یا پیچیده است.",
   "This feature requires {{name}} to be configured.": "این قابلیت نیاز دارد که {{name}} پیکربندی شود.",
   "This file is not a valid PDF.": "این فایل یک PDF معتبر نیست.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "این ماژول تحت مجوز AGPL-3.0 است. با پیکربندی آن، شرایط مجوزش را می‌پذیرید.",

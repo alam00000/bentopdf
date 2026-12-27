@@ -6,11 +6,20 @@
  */
 
 import { WorkerBrowserConverter } from '@matbee/libreoffice-converter/browser';
-import type { InputFormat } from '@matbee/libreoffice-converter/browser';
+import type {
+  ConversionResult,
+  InputFormat,
+} from '@matbee/libreoffice-converter/browser';
+
+import { removeOleObjects } from './docx-ole.js';
 
 import { trText } from '../i18n/i18n.js';
 
 const LIBREOFFICE_LOCAL_PATH = import.meta.env.BASE_URL + 'libreoffice-wasm/';
+const SOFFICE_JS_VERSION = '2';
+const ENGINE_TIMEOUT_MS = 2 * 60 * 1000;
+const ENGINE_CRASH_PATTERN =
+  /unreachable|out of bounds|out of memory|bad_alloc|null function|indirect call|table index|aborted/i;
 
 export interface LoadProgress {
   phase: 'loading' | 'initializing' | 'converting' | 'complete' | 'ready';
@@ -22,6 +31,36 @@ export type ProgressCallback = (progress: LoadProgress) => void;
 
 // Singleton for converter instance
 let converterInstance: LibreOfficeConverter | null = null;
+
+class EngineTimeoutError extends Error {}
+
+function withTimeout<T>(task: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(
+      () => reject(new EngineTimeoutError('LibreOffice stopped responding')),
+      timeoutMs
+    );
+    task.then(resolve, reject).finally(() => clearTimeout(timer));
+  });
+}
+
+async function retryOnTimeout<T>(
+  attempt: (timeoutMs?: number) => Promise<T>
+): Promise<T> {
+  try {
+    return await attempt(ENGINE_TIMEOUT_MS);
+  } catch (error) {
+    if (!(error instanceof EngineTimeoutError)) throw error;
+    console.warn('[LibreOffice] Engine stopped responding, retrying once');
+    return attempt();
+  }
+}
+
+function isEngineCrash(error: unknown): boolean {
+  return ENGINE_CRASH_PATTERN.test(
+    error instanceof Error ? error.message : String(error)
+  );
+}
 
 const GZIP_MAGIC_FIRST = 0x1f;
 const GZIP_MAGIC_SECOND = 0x8b;
@@ -57,6 +96,8 @@ export class LibreOfficeConverter {
   private initialized = false;
   private initializing = false;
   private basePath: string;
+  private assetUrls: Promise<[string, string]> | null = null;
+  private queue: Promise<unknown> = Promise.resolve();
 
   constructor(basePath?: string) {
     this.basePath = basePath || LIBREOFFICE_LOCAL_PATH;
@@ -82,50 +123,50 @@ export class LibreOfficeConverter {
         message: trText('Loading conversion engine...'),
       });
 
-      const [sofficeWasmUrl, sofficeDataUrl] = await Promise.all([
-        fetchAsDecompressedUrl(
-          `${this.basePath}soffice.wasm.gz`,
-          'application/wasm'
-        ),
-        fetchAsDecompressedUrl(
-          `${this.basePath}soffice.data.gz`,
-          'application/octet-stream'
-        ),
-      ]);
+      const [sofficeWasmUrl, sofficeDataUrl] = await this.loadAssets();
 
-      this.converter = new WorkerBrowserConverter({
-        sofficeJs: `${this.basePath}soffice.js`,
-        sofficeWasm: sofficeWasmUrl,
-        sofficeData: sofficeDataUrl,
-        sofficeWorkerJs: `${this.basePath}soffice.worker.js`,
-        browserWorkerJs: `${this.basePath}browser.worker.global.js`,
-        verbose: false,
-        onProgress: (info: {
-          phase: string;
-          percent: number;
-          message: string;
-        }) => {
-          if (progressCallback && !this.initialized) {
-            const simplifiedMessage = trText(
-              'Loading conversion engine ({{percent}}%)...',
-              { percent: Math.round(info.percent) }
-            );
-            progressCallback({
-              phase: info.phase as LoadProgress['phase'],
-              percent: info.percent,
-              message: simplifiedMessage,
-            });
-          }
-        },
-        onReady: () => {
-          console.log('[LibreOffice] Ready!');
-        },
-        onError: (error: Error) => {
-          console.error('[LibreOffice] Error:', error);
-        },
+      await retryOnTimeout(async (timeoutMs) => {
+        const converter = new WorkerBrowserConverter({
+          sofficeJs: `${this.basePath}soffice.js?v=${SOFFICE_JS_VERSION}`,
+          sofficeWasm: sofficeWasmUrl,
+          sofficeData: sofficeDataUrl,
+          sofficeWorkerJs: `${this.basePath}soffice.worker.js`,
+          browserWorkerJs: `${this.basePath}browser.worker.global.js`,
+          verbose: false,
+          onProgress: (info: {
+            phase: string;
+            percent: number;
+            message: string;
+          }) => {
+            if (progressCallback && !this.initialized) {
+              const simplifiedMessage = trText(
+                'Loading conversion engine ({{percent}}%)...',
+                { percent: Math.round(info.percent) }
+              );
+              progressCallback({
+                phase: info.phase as LoadProgress['phase'],
+                percent: info.percent,
+                message: simplifiedMessage,
+              });
+            }
+          },
+          onReady: () => {
+            console.log('[LibreOffice] Ready!');
+          },
+          onError: (error: Error) => {
+            console.error('[LibreOffice] Error:', error);
+          },
+        });
+        this.converter = converter;
+
+        try {
+          const ready = converter.initialize();
+          await (timeoutMs ? withTimeout(ready, timeoutMs) : ready);
+        } catch (error) {
+          this.stopEngine();
+          throw error;
+        }
       });
-
-      await this.converter.initialize();
       this.initialized = true;
 
       // Call completion message
@@ -142,45 +183,59 @@ export class LibreOfficeConverter {
     }
   }
 
+  private loadAssets(): Promise<[string, string]> {
+    this.assetUrls ??= Promise.all([
+      fetchAsDecompressedUrl(
+        `${this.basePath}soffice.wasm.gz`,
+        'application/wasm'
+      ),
+      fetchAsDecompressedUrl(
+        `${this.basePath}soffice.data.gz`,
+        'application/octet-stream'
+      ),
+    ]).catch((error: unknown) => {
+      this.assetUrls = null;
+      throw error;
+    });
+    return this.assetUrls;
+  }
+
+  private stopEngine(): void {
+    if (this.converter) {
+      const worker: unknown = Reflect.get(this.converter, 'worker');
+      if (worker instanceof Worker) worker.terminate();
+    }
+    this.converter = null;
+    this.initialized = false;
+  }
+
   isReady(): boolean {
     return this.initialized && this.converter !== null;
   }
 
-  async convertToPdf(file: File): Promise<Blob> {
-    if (!this.converter) {
-      throw new Error(trText('Converter not initialized'));
-    }
+  convertToPdf(file: File): Promise<Blob> {
+    const conversion = this.queue.then(() => this.convertFile(file));
+    this.queue = conversion.catch(() => {});
+    return conversion;
+  }
 
-    console.log(`[LibreOffice] Converting ${file.name} to PDF...`);
+  private async convertFile(file: File): Promise<Blob> {
     console.log(
-      `[LibreOffice] File type: ${file.type}, Size: ${file.size} bytes`
+      `[LibreOffice] Converting ${file.name} to PDF (${file.size} bytes)...`
     );
+    const startTime = Date.now();
 
     try {
-      console.log(`[LibreOffice] Reading file as ArrayBuffer...`);
-      const arrayBuffer = await file.arrayBuffer();
-      const uint8Array = new Uint8Array(arrayBuffer);
-      console.log(`[LibreOffice] File loaded, ${uint8Array.length} bytes`);
-
-      console.log(`[LibreOffice] Calling converter.convert() with buffer...`);
-      const startTime = Date.now();
-
-      // Detect input format - critical for CSV to apply import filters
-      const ext = file.name.split('.').pop()?.toLowerCase() || '';
-      console.log(`[LibreOffice] Detected format from extension: ${ext}`);
-
-      const result = await this.converter.convert(
-        uint8Array,
-        {
-          outputFormat: 'pdf',
-          inputFormat: ext as InputFormat,
-        },
-        file.name
-      );
-
-      const duration = Date.now() - startTime;
+      let input: Uint8Array = new Uint8Array(await file.arrayBuffer());
+      let fileName = file.name;
+      if (/\.csv$/i.test(fileName)) {
+        const { csvToXlsx } = await import('./csv-to-xlsx.js');
+        input = csvToXlsx(input);
+        fileName = fileName.replace(/\.csv$/i, '.xlsx');
+      }
+      const result = await this.convertWithRecovery(input, fileName);
       console.log(
-        `[LibreOffice] Conversion complete! Duration: ${duration}ms, Size: ${result.data.length} bytes`
+        `[LibreOffice] Conversion complete! Duration: ${Date.now() - startTime}ms, Size: ${result.data.length} bytes`
       );
 
       // Create a copy to avoid SharedArrayBuffer type issues
@@ -188,12 +243,64 @@ export class LibreOfficeConverter {
       return new Blob([data], { type: result.mimeType });
     } catch (error) {
       console.error(`[LibreOffice] Conversion FAILED for ${file.name}:`, error);
-      console.error(`[LibreOffice] Error details:`, {
-        message: error instanceof Error ? error.message : String(error),
-        stack: error instanceof Error ? error.stack : undefined,
-      });
+      if (isEngineCrash(error)) {
+        throw new Error(
+          trText(
+            'This document is too large or complex to convert in the browser.'
+          ),
+          { cause: error }
+        );
+      }
       throw error;
     }
+  }
+
+  private async convertWithRecovery(
+    input: Uint8Array,
+    fileName: string
+  ): Promise<ConversionResult> {
+    try {
+      return await this.runConversion(input, fileName);
+    } catch (error) {
+      if (!isEngineCrash(error) || !/\.docx$/i.test(fileName)) throw error;
+
+      const simplified = await removeOleObjects(input);
+      if (!simplified) throw error;
+
+      console.warn(
+        `[LibreOffice] Engine crashed on ${fileName}, retrying without embedded objects`
+      );
+      return this.runConversion(simplified, fileName);
+    }
+  }
+
+  private runConversion(
+    input: Uint8Array,
+    fileName: string
+  ): Promise<ConversionResult> {
+    // Detect input format - critical for CSV to apply import filters
+    const ext = fileName.split('.').pop()?.toLowerCase() || '';
+
+    return retryOnTimeout(async (timeoutMs) => {
+      await this.initialize();
+      if (!this.converter) {
+        throw new Error(trText('Converter not initialized'));
+      }
+
+      try {
+        const conversion = this.converter.convert(
+          input,
+          { outputFormat: 'pdf', inputFormat: ext as InputFormat },
+          fileName
+        );
+        return await (timeoutMs
+          ? withTimeout(conversion, timeoutMs)
+          : conversion);
+      } catch (error) {
+        this.stopEngine();
+        throw error;
+      }
+    });
   }
 
   async wordToPdf(file: File): Promise<Blob> {

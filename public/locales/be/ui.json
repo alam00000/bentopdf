@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "У гэтым дакуменце ёсць старонкі розных памераў:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "У дакуменце ёсць 1 пазнака хавання, якую яшчэ не ўжылі. Пакуль пазнаку не ўжылі, змесціва пад ёй застаецца ў файле. Ужыць усе пазнакі і спампаваць?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "У дакуменце ёсць няўжытыя пазнакі хавання (усяго: {{count}}). Пакуль пазнаку не ўжылі, змесціва пад ёй застаецца ў файле. Ужыць усе пазнакі і спампаваць?",
+  "This document is too large or complex to convert in the browser.": "Гэты дакумент занадта вялікі або складаны для канвертавання ў браўзеры.",
   "This feature requires {{name}} to be configured.": "Для гэтай функцыі трэба наладзіць {{name}}.",
   "This file is not a valid PDF.": "Гэты файл не з'яўляецца сапраўдным PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Гэты модуль ліцэнзаваны па AGPL-3.0. Наладжваючы яго, вы згаджаецеся з умовамі яго ліцэнзіі.",

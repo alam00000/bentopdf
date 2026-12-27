@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Dette dokument indeholder sider med forskellige dimensioner:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumentet har 1 sværtningsmarkering, der ikke er anvendt endnu. Indtil en markering er anvendt, ligger indholdet under den stadig i filen. Vil du anvende alle markeringer og downloade?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumentet har {{count}} sværtningsmarkeringer, der ikke er anvendt endnu. Indtil en markering er anvendt, ligger indholdet under den stadig i filen. Vil du anvende alle markeringer og downloade?",
+  "This document is too large or complex to convert in the browser.": "Dette dokument er for stort eller komplekst til at blive konverteret i browseren.",
   "This feature requires {{name}} to be configured.": "Denne funktion kræver, at {{name}} er konfigureret.",
   "This file is not a valid PDF.": "Denne fil er ikke en gyldig PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Dette modul er licenseret under AGPL-3.0. Ved at konfigurere det accepterer du dets licensvilkår.",

@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Tài liệu này có các trang với kích thước khác nhau:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Tài liệu này có 1 dấu che thông tin chưa được áp dụng. Khi dấu chưa được áp dụng, nội dung bên dưới vẫn còn trong tệp. Áp dụng tất cả các dấu và tải xuống?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Tài liệu này có {{count}} dấu che thông tin chưa được áp dụng. Khi dấu chưa được áp dụng, nội dung bên dưới vẫn còn trong tệp. Áp dụng tất cả các dấu và tải xuống?",
+  "This document is too large or complex to convert in the browser.": "Tài liệu này quá lớn hoặc quá phức tạp để chuyển đổi trong trình duyệt.",
   "This feature requires {{name}} to be configured.": "Tính năng này cần {{name}} được cấu hình.",
   "This file is not a valid PDF.": "Tệp này không phải PDF hợp lệ.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Mô-đun này được cấp phép theo AGPL-3.0. Khi cấu hình, bạn đồng ý với các điều khoản giấy phép của mô-đun.",

@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "В этом документе есть страницы разных размеров:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "В документе есть 1 метка скрытия, которая ещё не применена. Пока метка не применена, содержимое под ней остаётся в файле. Применить все метки и скачать?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "В документе есть неприменённые метки скрытия (всего: {{count}}). Пока метка не применена, содержимое под ней остаётся в файле. Применить все метки и скачать?",
+  "This document is too large or complex to convert in the browser.": "Этот документ слишком большой или сложный для конвертации в браузере.",
   "This feature requires {{name}} to be configured.": "Для этой функции требуется настроить {{name}}.",
   "This file is not a valid PDF.": "Этот файл не является корректным PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Этот модуль распространяется по лицензии AGPL-3.0. Настраивая его, вы соглашаетесь с условиями лицензии.",

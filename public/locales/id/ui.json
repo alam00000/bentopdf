@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Dokumen ini berisi halaman dengan dimensi berbeda:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumen ini memiliki 1 tanda redaksi yang belum diterapkan. Selama tanda belum diterapkan, konten di bawahnya masih ada di dalam file. Terapkan semua tanda dan unduh?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Dokumen ini memiliki {{count}} tanda redaksi yang belum diterapkan. Selama tanda belum diterapkan, konten di bawahnya masih ada di dalam file. Terapkan semua tanda dan unduh?",
+  "This document is too large or complex to convert in the browser.": "Dokumen ini terlalu besar atau rumit untuk dikonversi di browser.",
   "This feature requires {{name}} to be configured.": "Fitur ini memerlukan {{name}} untuk dikonfigurasi.",
   "This file is not a valid PDF.": "File ini bukan PDF yang valid.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Modul ini dilisensikan di bawah AGPL-3.0. Dengan mengonfigurasinya, Anda menyetujui ketentuan lisensinya.",

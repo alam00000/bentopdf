@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Цей документ містить сторінки різних розмірів:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "У документі є 1 мітка приховування, яку ще не застосовано. Доки мітку не застосовано, вміст під нею залишається у файлі. Застосувати всі мітки та завантажити?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "У документі є незастосовані мітки приховування (усього: {{count}}). Доки мітку не застосовано, вміст під нею залишається у файлі. Застосувати всі мітки та завантажити?",
+  "This document is too large or complex to convert in the browser.": "Цей документ завеликий або надто складний для конвертації в браузері.",
   "This feature requires {{name}} to be configured.": "Для цієї функції потрібно налаштувати {{name}}.",
   "This file is not a valid PDF.": "Цей файл не є дійсним PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Цей модуль ліцензовано за AGPL-3.0. Налаштовуючи його, ви погоджуєтеся з умовами ліцензії.",

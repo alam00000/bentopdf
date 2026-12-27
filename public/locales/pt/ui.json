@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Este documento contém páginas com dimensões diferentes:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Este documento tem 1 marca de ocultação que ainda não foi aplicada. Enquanto uma marca não for aplicada, o conteúdo sob ela continua no arquivo. Aplicar todas as marcas e baixar?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Este documento tem {{count}} marcas de ocultação que ainda não foram aplicadas. Enquanto uma marca não for aplicada, o conteúdo sob ela continua no arquivo. Aplicar todas as marcas e baixar?",
+  "This document is too large or complex to convert in the browser.": "Este documento é grande ou complexo demais para ser convertido no navegador.",
   "This feature requires {{name}} to be configured.": "Este recurso requer que {{name}} esteja configurado.",
   "This file is not a valid PDF.": "Este arquivo não é um PDF válido.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Este módulo é licenciado sob AGPL-3.0. Ao configurá-lo, você concorda com os termos da licença.",

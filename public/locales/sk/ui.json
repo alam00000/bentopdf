@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Tento dokument obsahuje strany s rôznymi rozmermi:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Tento dokument obsahuje 1 značku začiernenia, ktorá ešte nebola použitá. Kým značka nie je použitá, obsah pod ňou zostáva v súbore. Použiť všetky značky a stiahnuť?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Tento dokument obsahuje nepoužité značky začiernenia (počet: {{count}}). Kým značka nie je použitá, obsah pod ňou zostáva v súbore. Použiť všetky značky a stiahnuť?",
+  "This document is too large or complex to convert in the browser.": "Tento dokument je príliš veľký alebo zložitý na konverziu v prehliadači.",
   "This feature requires {{name}} to be configured.": "Táto funkcia vyžaduje nakonfigurovanie {{name}}.",
   "This file is not a valid PDF.": "Tento súbor nie je platné PDF.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Tento modul je licencovaný pod AGPL-3.0. Jeho nakonfigurovaním súhlasíte s podmienkami licencie.",

@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Aquest document conté pàgines de dimensions diferents:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Aquest document té 1 marca de censura que encara no s'ha aplicat. Mentre una marca no s'apliqui, el contingut de sota continua al fitxer. Voleu aplicar totes les marques i baixar-lo?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Aquest document té {{count}} marques de censura que encara no s'han aplicat. Mentre una marca no s'apliqui, el contingut de sota continua al fitxer. Voleu aplicar totes les marques i baixar-lo?",
+  "This document is too large or complex to convert in the browser.": "Aquest document és massa gran o complex per convertir-lo al navegador.",
   "This feature requires {{name}} to be configured.": "Aquesta funció requereix que {{name}} estigui configurat.",
   "This file is not a valid PDF.": "Aquest fitxer no és un PDF vàlid.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Aquest mòdul té llicència AGPL-3.0. En configurar-lo, acceptes els termes de la llicència.",

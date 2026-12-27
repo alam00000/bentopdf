@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "Bu belge farklı boyutlarda sayfalar içeriyor:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Bu belgede henüz uygulanmamış 1 karartma işareti var. Bir işaret uygulanana kadar altındaki içerik dosyada kalır. Tüm işaretler uygulanıp indirilsin mi?",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "Bu belgede henüz uygulanmamış {{count}} karartma işareti var. Bir işaret uygulanana kadar altındaki içerik dosyada kalır. Tüm işaretler uygulanıp indirilsin mi?",
+  "This document is too large or complex to convert in the browser.": "Bu belge tarayıcıda dönüştürülemeyecek kadar büyük veya karmaşık.",
   "This feature requires {{name}} to be configured.": "Bu özellik için {{name}} yapılandırılmalıdır.",
   "This file is not a valid PDF.": "Bu dosya geçerli bir PDF değil.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "Bu modül AGPL-3.0 lisansı altındadır. Yapılandırarak lisans koşullarını kabul etmiş olursunuz.",

@@ -1440,6 +1440,7 @@
   "This document contains pages with different dimensions:": "يحتوي هذا المستند على صفحات بأبعاد مختلفة:",
   "This document has 1 redaction mark that hasn't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "يحتوي هذا المستند على علامة تنقيح واحدة لم تُطبَّق بعد. إلى أن تُطبَّق العلامة، يبقى المحتوى الذي تحتها في الملف. هل تريد تطبيق كل العلامات والتنزيل؟",
   "This document has {{count}} redaction marks that haven't been applied. Until a mark is applied, the content under it is still in the file. Apply all marks and download?": "يحتوي هذا المستند على علامات تنقيح لم تُطبَّق بعد (العدد: {{count}}). إلى أن تُطبَّق العلامة، يبقى المحتوى الذي تحتها في الملف. هل تريد تطبيق كل العلامات والتنزيل؟",
+  "This document is too large or complex to convert in the browser.": "هذا المستند كبير جدًا أو معقد جدًا بحيث لا يمكن تحويله في المتصفح.",
   "This feature requires {{name}} to be configured.": "تتطلب هذه الميزة تهيئة {{name}}.",
   "This file is not a valid PDF.": "هذا الملف ليس PDF صالحًا.",
   "This module is licensed under AGPL-3.0. By configuring it, you agree to its license terms.": "هذه الوحدة مرخّصة بموجب AGPL-3.0. بتهيئتها فإنك توافق على شروط ترخيصها.",
