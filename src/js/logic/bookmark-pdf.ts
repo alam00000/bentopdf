@@ -14,6 +14,7 @@ import {
 } from '../utils/helpers.js';
 import { trText, trHtml, onPageReady } from '../i18n/i18n.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
+import { moveBookmark, repairImportedTree } from '../utils/bookmark-tree.js';
 import { loadPdfDocument } from '../utils/load-pdf-document.js';
 import '../utils/setup-pdf-worker.js';
 import {
@@ -978,6 +979,7 @@ let jsonBookmarks: BookmarkTree | null = null;
 let batchMode = false;
 const selectedBookmarks = new Set<number>();
 const collapsedNodes = new Set<number>();
+const sortables: Sortable[] = [];
 
 function saveState(): void {
   history = history.slice(0, historyIndex + 1);
@@ -987,7 +989,7 @@ function saveState(): void {
 }
 
 function undo(): void {
-  if (historyIndex > 0) {
+  if (historyIndex > 0 && !Sortable.active) {
     historyIndex--;
     bookmarkTree = JSON.parse(JSON.stringify(history[historyIndex]));
     renderBookmarkTree();
@@ -996,7 +998,7 @@ function undo(): void {
 }
 
 function redo(): void {
-  if (historyIndex < history.length - 1) {
+  if (historyIndex < history.length - 1 && !Sortable.active) {
     historyIndex++;
     bookmarkTree = JSON.parse(JSON.stringify(history[historyIndex]));
     renderBookmarkTree();
@@ -1319,7 +1321,7 @@ jsonInput?.addEventListener('change', async (e: Event) => {
 
   const text = await file.text();
   try {
-    jsonBookmarks = JSON.parse(text);
+    jsonBookmarks = repairImportedTree(JSON.parse(text) as BookmarkTree);
     await showAlertModal(
       trText('JSON Loaded'),
       trText('Loaded bookmarks from JSON. Now upload your PDF.')
@@ -1507,83 +1509,73 @@ function matchesSearch(node: BookmarkNode, query: string): boolean {
   return node.children.some((child) => matchesSearch(child, query));
 }
 
-function makeSortable(
-  element: HTMLElement,
-  parentNode: BookmarkNode | null = null,
-  isTopLevel = false
-): void {
-  new Sortable(element, {
-    group: isTopLevel
-      ? 'top-level-only'
-      : 'nested-level-' + (parentNode ? parentNode.id : 'none'),
-    animation: 150,
-    handle: '[data-drag-handle]',
-    ghostClass: 'sortable-ghost',
-    dragClass: 'sortable-drag',
-    forceFallback: true,
-    fallbackTolerance: 3,
-    onEnd: function (evt) {
-      try {
-        if (evt.oldIndex === evt.newIndex) {
-          renderBookmarkTree();
-          return;
-        }
+function getBookmarkId(element: Element | null | undefined): number | null {
+  return element instanceof HTMLElement && element.dataset.bookmarkId
+    ? Number(element.dataset.bookmarkId)
+    : null;
+}
 
-        const treeCopy: BookmarkTree = JSON.parse(JSON.stringify(bookmarkTree));
+function keepBookmarkInPlace(id: number | null, update: () => void): void {
+  const getTop = () =>
+    treeList
+      ?.querySelector(`[data-bookmark-id="${id}"]`)
+      ?.getBoundingClientRect().top;
+  const scrollTop = treeList?.parentElement?.scrollTop ?? 0;
+  const before = getTop();
+  update();
+  const scroller = treeList?.parentElement;
+  if (!scroller) return;
+  scroller.scrollTop = scrollTop;
+  const after = getTop();
+  if (before !== undefined && after !== undefined) {
+    scroller.scrollTop += after - before;
+  }
+}
 
-        if (
-          isTopLevel &&
-          evt.oldIndex !== undefined &&
-          evt.newIndex !== undefined
-        ) {
-          const movedItem = treeCopy.splice(evt.oldIndex, 1)[0];
-          treeCopy.splice(evt.newIndex, 0, movedItem);
-          bookmarkTree = treeCopy;
-        } else if (
-          parentNode &&
-          evt.oldIndex !== undefined &&
-          evt.newIndex !== undefined
-        ) {
-          const parent = findNodeInTree(treeCopy, parentNode.id);
-          if (parent && parent.children) {
-            const movedChild = parent.children.splice(evt.oldIndex, 1)[0];
-            parent.children.splice(evt.newIndex, 0, movedChild);
-            bookmarkTree = treeCopy;
-          } else {
-            renderBookmarkTree();
-            return;
-          }
-        }
+function handleBookmarkDrop(evt: Sortable.SortableEvent): void {
+  const id = getBookmarkId(evt.item);
+  const isMoved = evt.from !== evt.to || evt.oldIndex !== evt.newIndex;
+  const parentId = getBookmarkId(evt.to.closest('[data-bookmark-id]'));
+  const movedTree =
+    isMoved && id !== null
+      ? moveBookmark(bookmarkTree, id, {
+          parentId,
+          previousId: getBookmarkId(evt.item.previousElementSibling),
+          nextId: getBookmarkId(evt.item.nextElementSibling),
+        })
+      : null;
 
-        saveState();
-        renderBookmarkTree();
-      } catch (err) {
-        console.error('Error in drag and drop:', err);
-        if (historyIndex > 0) {
-          bookmarkTree = JSON.parse(JSON.stringify(history[historyIndex]));
-        }
-        renderBookmarkTree();
-      }
-    },
+  keepBookmarkInPlace(id, () => {
+    treeList?.classList.remove('is-dragging');
+    if (movedTree) {
+      bookmarkTree = movedTree;
+      if (parentId !== null) collapsedNodes.delete(parentId);
+      saveState();
+    }
+    renderBookmarkTree();
   });
 }
 
-function findNodeInTree(
-  nodes: BookmarkNode[],
-  id: number
-): BookmarkNode | null {
-  if (!nodes || !Array.isArray(nodes)) return null;
-
-  for (const node of nodes) {
-    if (node.id === id) {
-      return node;
-    }
-    if (node.children && node.children.length > 0) {
-      const found = findNodeInTree(node.children, id);
-      if (found) return found;
-    }
-  }
-  return null;
+function makeSortable(element: HTMLElement): void {
+  sortables.push(
+    new Sortable(element, {
+      group: 'bookmarks',
+      animation: 150,
+      handle: '[data-drag-handle]',
+      ghostClass: 'sortable-ghost',
+      dragClass: 'sortable-drag',
+      forceFallback: true,
+      fallbackOnBody: true,
+      fallbackTolerance: 3,
+      swapThreshold: 0.65,
+      emptyInsertThreshold: 0,
+      onStart: (evt) =>
+        keepBookmarkInPlace(getBookmarkId(evt.item), () =>
+          treeList?.classList.add('is-dragging')
+        ),
+      onEnd: (evt) => setTimeout(() => handleBookmarkDrop(evt)),
+    })
+  );
 }
 
 function getStyleClasses(style: BookmarkStyle): string {
@@ -1605,6 +1597,7 @@ function getTextColor(color: BookmarkColor | string): string {
 
 function renderBookmarkTree(): void {
   if (!treeList) return;
+  sortables.splice(0).forEach((sortable) => sortable.destroy());
   treeList.innerHTML = '';
   const filtered = searchQuery
     ? bookmarkTree.filter((n) => matchesSearch(n, searchQuery))
@@ -1617,7 +1610,7 @@ function renderBookmarkTree(): void {
     for (const node of filtered) {
       treeList.appendChild(createNodeElement(node));
     }
-    makeSortable(treeList, null, true);
+    makeSortable(treeList);
   }
 
   createIcons({ icons });
@@ -1883,21 +1876,17 @@ function createNodeElement(node: BookmarkNode, level = 0): HTMLLIElement {
   div.appendChild(actionsDiv);
   li.appendChild(div);
 
+  const childContainer = document.createElement('ul');
+  childContainer.className = 'child-container space-y-2';
   if (hasChildren && !isCollapsed) {
-    const childContainer = document.createElement('ul');
-    childContainer.className = 'child-container space-y-2';
-
-    const nodeCopy: BookmarkNode = JSON.parse(JSON.stringify(node));
-
     for (const child of node.children) {
       if (child && child.id) {
         childContainer.appendChild(createNodeElement(child, level + 1));
       }
     }
-    li.appendChild(childContainer);
-
-    makeSortable(childContainer, nodeCopy, false);
   }
+  li.appendChild(childContainer);
+  makeSortable(childContainer);
 
   return li;
 }
@@ -2067,7 +2056,7 @@ jsonImportHidden?.addEventListener('change', async (e: Event) => {
       }
     }
     cleanImportedTree(imported);
-    bookmarkTree = imported;
+    bookmarkTree = repairImportedTree(imported);
     saveState();
     renderBookmarkTree();
     await showAlertModal('Success', trText('Bookmarks imported from JSON!'));

@@ -8,6 +8,7 @@ body {
 }
 .sortable-drag {
   cursor: move;
+  list-style: none;
 }
 
 .modal-overlay {
@@ -71,6 +72,23 @@ body {
   width: 0.75rem;
   height: 2px;
   background: #e5e7eb;
+}
+
+.child-container:empty {
+  display: none;
+}
+
+.is-dragging .child-container:empty {
+  display: block;
+  height: 1.25rem;
+  margin-left: 1.5rem;
+  border: 1px dashed #9ca3af;
+  border-radius: 0.25rem;
+}
+
+.is-dragging .child-container:empty::before,
+.is-dragging .sortable-ghost .child-container:empty {
+  display: none;
 }
 
 .style-preview {

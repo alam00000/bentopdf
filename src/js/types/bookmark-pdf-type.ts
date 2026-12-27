@@ -25,6 +25,12 @@ export interface BookmarkNode {
 
 export type BookmarkTree = BookmarkNode[];
 
+export interface BookmarkDropTarget {
+  parentId: number | null;
+  previousId: number | null;
+  nextId: number | null;
+}
+
 // Modal system types
 export type ModalFieldType = 'text' | 'select' | 'destination' | 'preview';
 
