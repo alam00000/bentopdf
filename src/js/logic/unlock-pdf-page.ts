@@ -4,6 +4,7 @@ import {
   formatBytes,
   readFileAsArrayBuffer,
 } from '../utils/helpers.js';
+import { deduplicateFileName } from '../utils/deduplicate-filename.js';
 import { decryptPdfBytes } from '../utils/pdf-decrypt.js';
 import { icons, createIcons } from 'lucide';
 import JSZip from 'jszip';
@@ -155,6 +156,7 @@ async function decryptPdf() {
     } else {
       // Multiple files: decrypt all and download as ZIP
       const zip = new JSZip();
+      const usedNames = new Set<string>();
       let successCount = 0;
       let errorCount = 0;
 
@@ -175,7 +177,9 @@ async function decryptPdf() {
             password
           );
 
-          zip.file(file.name, decryptedBytes, { binary: true });
+          zip.file(deduplicateFileName(file.name, usedNames), decryptedBytes, {
+            binary: true,
+          });
           successCount++;
         } catch (fileError: unknown) {
           errorCount++;
