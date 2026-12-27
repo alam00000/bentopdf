@@ -127,7 +127,7 @@
     "mermaid": "^12.2.0",
     "microdiff": "^1.5.0",
     "node-forge": "^1.4.0",
-    "papaparse": "^5.5.3",
+    "papaparse": "^5.7.1",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^5.4.624",
     "pdfkit": "^0.17.2",
