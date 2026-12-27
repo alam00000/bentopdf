@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### İmaj etiketi seçme
+
+`latest`, yeni ana sürümler dahil her sürümü takip eder. Güncellemelerin kapsamını sınırlamak için başka bir etiket kullanın. Her iki sürüm de GHCR ve Docker Hub'da aynı etiketlere sahiptir.
+
+| Etiket   | Güncellemeler           |
+| -------- | ----------------------- |
+| `latest` | Her sürüm               |
+| `2`      | Her 2.x sürümü          |
+| `2.8`    | Yalnızca 2.8.x yamaları |
+| `2.8.12` | Hiç değişmez            |

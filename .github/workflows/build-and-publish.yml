@@ -223,6 +223,10 @@ jobs:
             echo "version=${VERSION}" >> $GITHUB_OUTPUT
             echo "version_without_v=${VERSION#v}" >> $GITHUB_OUTPUT
             echo "is_release=true" >> $GITHUB_OUTPUT
+            if [[ $VERSION =~ ^v([0-9]+)\.([0-9]+)\.[0-9]+$ ]]; then
+              echo "major=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
+              echo "minor=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}" >> $GITHUB_OUTPUT
+            fi
           else
             SHORT_SHA=${GITHUB_SHA::7}
             echo "version=edge" >> $GITHUB_OUTPUT
@@ -242,6 +246,15 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
 
           docker buildx imagetools create -t ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version_without_v }} \
+            ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-amd64 \
+            ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
+
+      - name: Create and push GHCR major and minor tags (release)
+        if: steps.version.outputs.major != ''
+        run: |
+          docker buildx imagetools create \
+            -t ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.major }} \
+            -t ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.minor }} \
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-amd64 \
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
 
@@ -293,6 +306,10 @@ jobs:
             echo "version=${VERSION}" >> $GITHUB_OUTPUT
             echo "version_without_v=${VERSION#v}" >> $GITHUB_OUTPUT
             echo "is_release=true" >> $GITHUB_OUTPUT
+            if [[ $VERSION =~ ^v([0-9]+)\.([0-9]+)\.[0-9]+$ ]]; then
+              echo "major=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
+              echo "minor=${BASH_REMATCH[1]}.${BASH_REMATCH[2]}" >> $GITHUB_OUTPUT
+            fi
           else
             SHORT_SHA=${GITHUB_SHA::7}
             echo "version=edge" >> $GITHUB_OUTPUT
@@ -312,6 +329,15 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
 
           docker buildx imagetools create -t bentopdfteam/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version_without_v }} \
+            ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-amd64 \
+            ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
+
+      - name: Copy major and minor tags to DockerHub (release)
+        if: steps.version.outputs.major != ''
+        run: |
+          docker buildx imagetools create \
+            -t bentopdfteam/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.major }} \
+            -t bentopdfteam/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.minor }} \
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-amd64 \
             ghcr.io/${{ github.repository_owner }}/bentopdf${{ matrix.mode.suffix }}:${{ steps.version.outputs.version }}-arm64
 

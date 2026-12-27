@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Image-Tag auswählen
+
+`latest` folgt jedem Release, auch neuen Hauptversionen. Mit einem anderen Tag begrenzen Sie, wie weit Updates gehen. Beide Builds haben auf GHCR und Docker Hub dieselben Tags.
+
+| Tag      | Updates                  |
+| -------- | ------------------------ |
+| `latest` | Jedes Release            |
+| `2`      | Jedes 2.x-Release        |
+| `2.8`    | Nur 2.8.x-Patch-Releases |
+| `2.8.12` | Ändert sich nie          |

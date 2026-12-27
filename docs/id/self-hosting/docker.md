@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Memilih tag image
+
+`latest` mengikuti setiap rilis, termasuk versi mayor baru. Gunakan tag lain untuk membatasi cakupan pembaruan. Kedua build memiliki tag yang sama di GHCR dan Docker Hub.
+
+| Tag      | Pembaruan               |
+| -------- | ----------------------- |
+| `latest` | Setiap rilis            |
+| `2`      | Setiap rilis 2.x        |
+| `2.8`    | Hanya rilis patch 2.8.x |
+| `2.8.12` | Tidak pernah berubah    |

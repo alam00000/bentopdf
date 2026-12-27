@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Chọn tag của image
+
+`latest` theo mọi bản phát hành, kể cả các phiên bản chính mới. Hãy dùng tag khác để giới hạn phạm vi cập nhật. Cả hai bản đều có cùng các tag trên GHCR và Docker Hub.
+
+| Tag      | Cập nhật               |
+| -------- | ---------------------- |
+| `latest` | Mọi bản phát hành      |
+| `2`      | Mọi bản phát hành 2.x  |
+| `2.8`    | Chỉ các bản vá 2.8.x   |
+| `2.8.12` | Không bao giờ thay đổi |

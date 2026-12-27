@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Elegir la etiqueta de la imagen
+
+`latest` sigue todas las versiones, incluidas las nuevas versiones principales. Usa otra etiqueta para limitar el alcance de las actualizaciones. Ambas versiones tienen las mismas etiquetas en GHCR y Docker Hub.
+
+| Etiqueta | Actualizaciones         |
+| -------- | ----------------------- |
+| `latest` | Todas las versiones     |
+| `2`      | Todas las versiones 2.x |
+| `2.8`    | Solo los parches 2.8.x  |
+| `2.8.12` | No cambia nunca         |

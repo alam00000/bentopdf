@@ -174,12 +174,16 @@ When Simple Mode is working correctly, you should see:
 **GitHub Container Registry (Recommended):**
 
 - `ghcr.io/alam00000/bentopdf-simple:latest`
-- `ghcr.io/alam00000/bentopdf-simple:v1.0.0` (versioned)
+- `ghcr.io/alam00000/bentopdf-simple:2` (all 2.x updates)
+- `ghcr.io/alam00000/bentopdf-simple:2.8` (2.8.x patches only)
+- `ghcr.io/alam00000/bentopdf-simple:2.8.12` (never changes)
 
 **Docker Hub:**
 
 - `bentopdfteam/bentopdf-simple:latest`
-- `bentopdfteam/bentopdf-simple:v1.0.0` (versioned)
+- `bentopdfteam/bentopdf-simple:2` (all 2.x updates)
+- `bentopdfteam/bentopdf-simple:2.8` (2.8.x patches only)
+- `bentopdfteam/bentopdf-simple:2.8.12` (never changes)
 
 ### Commercial build — used by bentopdf.com and commercial license holders
 
@@ -188,12 +192,16 @@ The full marketing site, including hero/FAQ/testimonials/footer. Pull this only 
 **GitHub Container Registry (Recommended):**
 
 - `ghcr.io/alam00000/bentopdf:latest`
-- `ghcr.io/alam00000/bentopdf:v1.0.0` (versioned)
+- `ghcr.io/alam00000/bentopdf:2` (all 2.x updates)
+- `ghcr.io/alam00000/bentopdf:2.8` (2.8.x patches only)
+- `ghcr.io/alam00000/bentopdf:2.8.12` (never changes)
 
 **Docker Hub:**
 
 - `bentopdfteam/bentopdf:latest`
-- `bentopdfteam/bentopdf:v1.0.0` (versioned)
+- `bentopdfteam/bentopdf:2` (all 2.x updates)
+- `bentopdfteam/bentopdf:2.8` (2.8.x patches only)
+- `bentopdfteam/bentopdf:2.8.12` (never changes)
 
 ## 🚀 Production Deployment Examples
 

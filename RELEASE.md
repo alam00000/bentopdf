@@ -218,6 +218,8 @@ git reset --hard HEAD~1
    - `bentopdfteam/bentopdf:latest`
    - `bentopdfteam/bentopdf:1.0.1`
    - `bentopdfteam/bentopdf:v1.0.1`
+   - `bentopdfteam/bentopdf:1.0` (moves with every 1.0.x release)
+   - `bentopdfteam/bentopdf:1` (moves with every 1.x release)
 
 ### **End Result:**
 

@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Escolher a tag da imagem
+
+`latest` acompanha todas as versões, incluindo novas versões principais. Use outra tag para limitar o alcance das atualizações. As duas versões têm as mesmas tags no GHCR e no Docker Hub.
+
+| Tag      | Atualizações           |
+| -------- | ---------------------- |
+| `latest` | Todas as versões       |
+| `2`      | Todas as versões 2.x   |
+| `2.8`    | Apenas correções 2.8.x |
+| `2.8.12` | Nunca muda             |

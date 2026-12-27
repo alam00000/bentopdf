@@ -1142,13 +1142,17 @@ BentoPDF publishes two image variants. Both ship the same PDF tools. The differe
 **Self-Hosted build** — recommended for internal/team/organization deployments:
 
 - **Latest**: `ghcr.io/alam00000/bentopdf-simple:latest`
-- **Specific Version**: `ghcr.io/alam00000/bentopdf-simple:1.0.0`
+- **Major Version** (all 2.x updates): `ghcr.io/alam00000/bentopdf-simple:2`
+- **Minor Version** (2.8.x patches only): `ghcr.io/alam00000/bentopdf-simple:2.8`
+- **Specific Version** (never changes): `ghcr.io/alam00000/bentopdf-simple:2.8.12`
 - **Docker Hub**: `bentopdfteam/bentopdf-simple:latest`
 
 **Commercial build** — used by bentopdf.com itself and by commercial license holders running public-facing deployments:
 
 - **Latest**: `ghcr.io/alam00000/bentopdf:latest`
-- **Specific Version**: `ghcr.io/alam00000/bentopdf:1.0.0`
+- **Major Version** (all 2.x updates): `ghcr.io/alam00000/bentopdf:2`
+- **Minor Version** (2.8.x patches only): `ghcr.io/alam00000/bentopdf:2.8`
+- **Specific Version** (never changes): `ghcr.io/alam00000/bentopdf:2.8.12`
 - **Docker Hub**: `bentopdfteam/bentopdf:latest`
 
 #### Quick Release

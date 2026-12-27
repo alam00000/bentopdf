@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Vælg et image-tag
+
+`latest` følger alle udgivelser, også nye hovedversioner. Brug et andet tag for at begrænse, hvor langt opdateringerne går. Begge builds har de samme tags på GHCR og Docker Hub.
+
+| Tag      | Opdateringer            |
+| -------- | ----------------------- |
+| `latest` | Alle udgivelser         |
+| `2`      | Alle 2.x-udgivelser     |
+| `2.8`    | Kun 2.8.x-fejlrettelser |
+| `2.8.12` | Ændres aldrig           |

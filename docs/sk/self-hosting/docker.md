@@ -628,3 +628,14 @@ docker compose pull
 # Recreate container
 docker compose up -d
 ```
+
+### Výber tagu obrazu
+
+`latest` sleduje každé vydanie vrátane nových hlavných verzií. Ak chcete obmedziť rozsah aktualizácií, použite iný tag. Obe zostavenia majú na GHCR a Docker Hub rovnaké tagy.
+
+| Tag      | Aktualizácie              |
+| -------- | ------------------------- |
+| `latest` | Každé vydanie             |
+| `2`      | Každé vydanie 2.x         |
+| `2.8`    | Iba opravné vydania 2.8.x |
+| `2.8.12` | Nikdy sa nemení           |
