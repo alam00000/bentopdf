@@ -9,10 +9,10 @@ PDFs can carry two types of passwords: a user password (required to open the fil
 
 ## How It Works
 
-1. Upload a PDF file.
+1. Upload one or more encrypted PDF files.
 2. If the PDF has an owner password, enter it in the **Owner Password** field. Leave it blank if the PDF only has usage restrictions without a password.
 3. Click **Remove Restrictions**.
-4. Download the unrestricted PDF.
+4. A single file downloads directly. Multiple files produce a ZIP archive with all unlocked PDFs.
 
 The tool uses QPDF's `--decrypt` and `--remove-restrictions` flags to produce a clean, unrestricted copy.
 

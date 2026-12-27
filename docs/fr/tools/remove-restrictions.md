@@ -9,10 +9,10 @@ Un PDF peut porter deux types de mots de passe : un mot de passe utilisateur (n�
 
 ## Fonctionnement
 
-1. Importez un fichier PDF.
+1. Importez un ou plusieurs fichiers PDF chiffrés.
 2. Si le PDF a un mot de passe propriétaire, saisissez-le dans le champ **Mot de passe propriétaire**. Laissez-le vide si le PDF n'a que des restrictions d'usage sans mot de passe.
 3. Cliquez sur **Supprimer les restrictions**.
-4. Téléchargez le PDF sans restrictions.
+4. Un fichier unique est téléchargé directement. Plusieurs fichiers produisent une archive ZIP contenant tous les PDF déverrouillés.
 
 L'outil utilise les options `--decrypt` et `--remove-restrictions` de QPDF pour produire une copie propre et sans restrictions.
 

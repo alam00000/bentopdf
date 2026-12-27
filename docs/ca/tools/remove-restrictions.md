@@ -9,10 +9,10 @@ Els PDF poden tenir dos tipus de contrasenya: una contrasenya d'usuari (necessà
 
 ## Com funciona
 
-1. Puja un fitxer PDF.
+1. Puja un o més fitxers PDF xifrats.
 2. Si el PDF té una contrasenya de propietari, introdueix-la al camp **Contrasenya de propietari**. Deixa'l en blanc si el PDF només té restriccions d'ús sense contrasenya.
 3. Fes clic a **Elimina les restriccions**.
-4. Descarrega el PDF sense restriccions.
+4. Un sol fitxer es descarrega directament. Diversos fitxers generen un arxiu ZIP amb tots els PDF desbloquejats.
 
 L'eina utilitza els indicadors `--decrypt` i `--remove-restrictions` de QPDF per produir una còpia neta i sense restriccions.
 

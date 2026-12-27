@@ -9,10 +9,10 @@ Los PDF pueden llevar dos tipos de contraseña: una contraseña de usuario (nece
 
 ## Cómo funciona
 
-1. Sube un archivo PDF.
+1. Sube uno o más archivos PDF cifrados.
 2. Si el PDF tiene una contraseña de propietario, introdúcela en el campo **Contraseña de propietario**. Déjalo en blanco si el PDF solo tiene restricciones de uso sin contraseña.
 3. Haz clic en **Eliminar restricciones**.
-4. Descarga el PDF sin restricciones.
+4. Un solo archivo se descarga directamente. Varios archivos generan un archivo ZIP con todos los PDF desbloqueados.
 
 La herramienta usa las opciones `--decrypt` y `--remove-restrictions` de QPDF para producir una copia limpia y sin restricciones.
 

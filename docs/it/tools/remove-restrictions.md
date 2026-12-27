@@ -9,10 +9,10 @@ I PDF possono avere due tipi di password: una password utente (necessaria per ap
 
 ## Come funziona
 
-1. Carica un file PDF.
+1. Carica uno o più file PDF crittografati.
 2. Se il PDF ha una password proprietario, inseriscila nel campo **Password proprietario**. Lascialo vuoto se il PDF ha solo restrizioni d'uso senza password.
 3. Fai clic su **Rimuovi Restrizioni**.
-4. Scarica il PDF senza restrizioni.
+4. Un singolo file viene scaricato direttamente. Più file producono un archivio ZIP con tutti i PDF sbloccati.
 
 Lo strumento usa i flag `--decrypt` e `--remove-restrictions` di QPDF per produrre una copia pulita e senza restrizioni.
 

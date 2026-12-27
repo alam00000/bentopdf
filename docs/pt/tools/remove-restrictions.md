@@ -9,10 +9,10 @@ Os PDFs podem ter dois tipos de senha: uma senha de usuário (necessária para a
 
 ## Como funciona
 
-1. Envie um arquivo PDF.
+1. Envie um ou mais arquivos PDF criptografados.
 2. Se o PDF tiver uma senha de proprietário, digite-a no campo **Senha de proprietário**. Deixe em branco se o PDF tiver apenas restrições de uso sem senha.
 3. Clique em **Remover Restrições**.
-4. Baixe o PDF sem restrições.
+4. Um único arquivo é baixado diretamente. Vários arquivos geram um arquivo ZIP com todos os PDFs desbloqueados.
 
 A ferramenta usa as flags `--decrypt` e `--remove-restrictions` do QPDF para produzir uma cópia limpa e sem restrições.
 

@@ -9,10 +9,10 @@ PDF'ler iki tür parola taşıyabilir: kullanıcı parolası (dosyayı açmak i�
 
 ## Nasıl Çalışır
 
-1. Bir PDF dosyası yükleyin.
+1. Şifreli bir veya daha fazla PDF dosyası yükleyin.
 2. PDF'in sahip parolası varsa bunu **Sahip Parolası** alanına girin. PDF'te parola olmadan yalnızca kullanım kısıtlamaları varsa boş bırakın.
 3. **Kısıtlamaları Kaldır**'a tıklayın.
-4. Kısıtlamasız PDF'i indirin.
+4. Tek dosya doğrudan indirilir. Birden fazla dosya, kilidi açılmış tüm PDF'leri içeren bir ZIP arşivi olarak indirilir.
 
 Araç, temiz ve kısıtlamasız bir kopya üretmek için QPDF'in `--decrypt` ve `--remove-restrictions` bayraklarını kullanır.
 

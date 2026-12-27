@@ -9,10 +9,10 @@ PDF môžu mať dva typy hesiel: heslo používateľa (potrebné na otvorenie s�
 
 ## Ako to funguje
 
-1. Nahrajte súbor PDF.
+1. Nahrajte jeden alebo viac zašifrovaných PDF súborov.
 2. Ak má PDF heslo vlastníka, zadajte ho do poľa **Heslo vlastníka**. Ak má PDF len obmedzenia používania bez hesla, nechajte ho prázdne.
 3. Kliknite na **Odstrániť obmedzenia**.
-4. Stiahnite PDF bez obmedzení.
+4. Jeden súbor sa stiahne priamo. Viac súborov vytvorí ZIP archív so všetkými odomknutými PDF.
 
 Nástroj používa prepínače QPDF `--decrypt` a `--remove-restrictions` na vytvorenie čistej kópie bez obmedzení.
 

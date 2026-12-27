@@ -9,10 +9,10 @@ PDFs können zwei Arten von Passwörtern enthalten: ein Benutzerpasswort (zum Ö
 
 ## So funktioniert es
 
-1. Laden Sie eine PDF-Datei hoch.
+1. Laden Sie eine oder mehrere verschlüsselte PDF-Dateien hoch.
 2. Wenn die PDF ein Besitzerpasswort hat, geben Sie es im Feld **Besitzerpasswort** ein. Lassen Sie das Feld leer, wenn die PDF nur Nutzungsbeschränkungen ohne Passwort hat.
 3. Klicken Sie auf **Beschränkungen entfernen**.
-4. Laden Sie die unbeschränkte PDF herunter.
+4. Eine einzelne Datei wird direkt heruntergeladen. Bei mehreren Dateien entsteht ein ZIP-Archiv mit allen entsperrten PDFs.
 
 Das Werkzeug nutzt die QPDF-Flags `--decrypt` und `--remove-restrictions`, um eine saubere, unbeschränkte Kopie zu erzeugen.
 

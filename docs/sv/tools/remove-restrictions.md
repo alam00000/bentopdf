@@ -9,10 +9,10 @@ PDF-filer kan ha två typer av lösenord: ett användarlösenord (krävs för at
 
 ## Så fungerar det
 
-1. Ladda upp en PDF-fil.
+1. Ladda upp en eller flera krypterade PDF-filer.
 2. Om PDF-filen har ett ägarlösenord, ange det i fältet **Ägarlösenord**. Lämna det tomt om PDF-filen bara har användningsbegränsningar utan lösenord.
 3. Klicka på **Ta bort begränsningar**.
-4. Ladda ned den obegränsade PDF-filen.
+4. En enskild fil laddas ner direkt. Flera filer ger ett ZIP-arkiv med alla olåsta PDF:er.
 
 Verktyget använder QPDF:s flaggor `--decrypt` och `--remove-restrictions` för att skapa en ren, obegränsad kopia.
 

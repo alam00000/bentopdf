@@ -9,10 +9,10 @@ PDF có thể mang hai loại mật khẩu: mật khẩu người dùng (cần �
 
 ## Cách hoạt động
 
-1. Tải lên một tệp PDF.
+1. Tải lên một hoặc nhiều tệp PDF đã mã hóa.
 2. Nếu PDF có mật khẩu chủ sở hữu, hãy nhập vào trường **Mật khẩu chủ sở hữu**. Để trống nếu PDF chỉ có hạn chế sử dụng mà không có mật khẩu.
 3. Nhấp **Xóa hạn chế**.
-4. Tải xuống PDF không còn hạn chế.
+4. Một tệp sẽ được tải xuống trực tiếp. Nhiều tệp sẽ tạo ra một tệp ZIP chứa tất cả PDF đã mở khóa.
 
 Công cụ dùng các cờ `--decrypt` và `--remove-restrictions` của QPDF để tạo ra một bản sao sạch, không hạn chế.
 

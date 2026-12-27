@@ -9,10 +9,10 @@ PDF dapat memiliki dua jenis kata sandi: kata sandi pengguna (diperlukan untuk m
 
 ## Cara Kerja
 
-1. Unggah file PDF.
+1. Unggah satu atau beberapa file PDF terenkripsi.
 2. Jika PDF memiliki kata sandi pemilik, masukkan di kolom **Kata Sandi Pemilik**. Biarkan kosong jika PDF hanya memiliki pembatasan penggunaan tanpa kata sandi.
 3. Klik **Hapus Pembatasan**.
-4. Unduh PDF tanpa pembatasan.
+4. Satu file akan langsung diunduh. Beberapa file menghasilkan arsip ZIP berisi semua PDF yang sudah dibuka kuncinya.
 
 Alat ini menggunakan flag `--decrypt` dan `--remove-restrictions` dari QPDF untuk menghasilkan salinan yang bersih dan tanpa pembatasan.
 

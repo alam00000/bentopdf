@@ -9,10 +9,10 @@ PDF może mieć dwa rodzaje haseł: hasło użytkownika (wymagane do otwarcia pl
 
 ## Jak to działa
 
-1. Wgraj plik PDF.
+1. Prześlij jeden lub więcej zaszyfrowanych plików PDF.
 2. Jeśli PDF ma hasło właściciela, wpisz je w polu **Hasło właściciela**. Pozostaw puste, jeśli PDF ma tylko ograniczenia użycia bez hasła.
 3. Kliknij **Usuń restrykcje**.
-4. Pobierz PDF bez ograniczeń.
+4. Pojedynczy plik zostanie pobrany bezpośrednio. Wiele plików da archiwum ZIP ze wszystkimi odblokowanymi plikami PDF.
 
 Narzędzie używa flag QPDF `--decrypt` i `--remove-restrictions`, aby utworzyć czystą kopię bez ograniczeń.
 

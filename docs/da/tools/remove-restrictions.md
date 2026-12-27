@@ -9,10 +9,10 @@ PDF'er kan have to typer adgangskoder: en brugeradgangskode (kræves for at åbn
 
 ## Sådan fungerer det
 
-1. Upload en PDF-fil.
+1. Upload en eller flere krypterede PDF-filer.
 2. Hvis PDF'en har en ejeradgangskode, så skriv den i feltet **Ejeradgangskode**. Lad feltet stå tomt, hvis PDF'en kun har brugsbegrænsninger uden adgangskode.
 3. Klik på **Fjern begrænsninger**.
-4. Download den ubegrænsede PDF.
+4. En enkelt fil downloades direkte. Flere filer giver et ZIP-arkiv med alle de oplåste PDF-filer.
 
 Værktøjet bruger QPDF's flag `--decrypt` og `--remove-restrictions` til at lave en ren, ubegrænset kopi.
 

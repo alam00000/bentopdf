@@ -9,10 +9,10 @@ PDF's kunnen twee soorten wachtwoorden hebben: een gebruikerswachtwoord (nodig o
 
 ## Hoe het werkt
 
-1. Upload een PDF-bestand.
+1. Upload een of meer versleutelde PDF-bestanden.
 2. Als de PDF een eigenaarswachtwoord heeft, voer je dat in bij het veld **Eigenaarswachtwoord**. Laat het leeg als de PDF alleen gebruiksbeperkingen zonder wachtwoord heeft.
 3. Klik op **Beperkingen verwijderen**.
-4. Download de PDF zonder beperkingen.
+4. Een enkel bestand wordt direct gedownload. Bij meerdere bestanden krijg je een ZIP-archief met alle ontgrendelde PDF's.
 
 De tool gebruikt de vlaggen `--decrypt` en `--remove-restrictions` van QPDF om een schone kopie zonder beperkingen te maken.
 
