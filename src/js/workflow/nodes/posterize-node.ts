@@ -3,9 +3,7 @@ import { BaseWorkflowNode } from './base-node';
 import { pdfSocket } from '../sockets';
 import type { SocketData } from '../types';
 import { requirePdfInput, processBatch } from '../types';
-import { PDFDocument } from 'pdf-lib';
-import { getPDFDocument } from '../../utils/helpers.js';
-import { wfError } from '../errors';
+import { posterizePdf } from '../../utils/posterize.js';
 
 export class PosterizeNode extends BaseWorkflowNode {
   readonly category = 'Organize & Manage' as const;
@@ -45,63 +43,9 @@ export class PosterizeNode extends BaseWorkflowNode {
 
     return {
       pdf: await processBatch(pdfInputs, async (input) => {
-        const pdfjsDoc = await getPDFDocument({ data: input.bytes }).promise;
-        const newDoc = await PDFDocument.create();
-
-        for (let i = 1; i <= pdfjsDoc.numPages; i++) {
-          const page = await pdfjsDoc.getPage(i);
-          const viewport = page.getViewport({ scale: 2.0 });
-
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          const ctx = canvas.getContext('2d');
-          if (!ctx)
-            throw new Error(wfError('failedToGetCanvasContext', { page: i }));
-          await page.render({ canvasContext: ctx, viewport, canvas }).promise;
-
-          const tileW = viewport.width / cols;
-          const tileH = viewport.height / rows;
-
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const tileCanvas = document.createElement('canvas');
-              tileCanvas.width = tileW;
-              tileCanvas.height = tileH;
-              const tileCtx = tileCanvas.getContext('2d');
-              if (!tileCtx)
-                throw new Error(wfError('posterizeFailedTileCanvas'));
-              tileCtx.drawImage(
-                canvas,
-                c * tileW,
-                r * tileH,
-                tileW,
-                tileH,
-                0,
-                0,
-                tileW,
-                tileH
-              );
-
-              const pngBlob = await new Promise<Blob | null>((resolve) =>
-                tileCanvas.toBlob(resolve, 'image/png')
-              );
-              if (!pngBlob)
-                throw new Error(
-                  `Failed to render tile (row ${r}, col ${c}) of page ${i}`
-                );
-              const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
-              const pngImage = await newDoc.embedPng(pngBytes);
-              const newPage = newDoc.addPage([tileW / 2, tileH / 2]);
-              newPage.drawImage(pngImage, {
-                x: 0,
-                y: 0,
-                width: tileW / 2,
-                height: tileH / 2,
-              });
-            }
-          }
-        }
+        // No sheet size: every tile keeps its natural size (a 2x2 grid of
+        // an A4 page gives four A5 sheets), drawn as vector content.
+        const newDoc = await posterizePdf(input.bytes, { rows, cols });
 
         const pdfBytes = new Uint8Array(await newDoc.save());
         return {
