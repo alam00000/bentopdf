@@ -1,10 +1,11 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, formatBytes } from '../utils/helpers.js';
 import { createIcons, icons } from 'lucide';
-import { PDFDocument as PDFLibDocument, degrees, PageSizes } from 'pdf-lib';
+import { PDFDocument as PDFLibDocument, PageSizes } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import { loadPdfDocument } from '../utils/load-pdf-document.js';
+import { drawBookletPage } from '../utils/booklet-placement.js';
 import '../utils/setup-pdf-worker.js';
 
 import { trText, trHtml, onPageReady } from '../i18n/i18n.js';
@@ -173,6 +174,26 @@ function getSheetDimensions(isBookletMode: boolean): {
   return { width: pageDims[0], height: pageDims[1] };
 }
 
+function getRotationMode(): string {
+  return (
+    document.querySelector<HTMLInputElement>('input[name="rotation"]:checked')
+      ?.value || 'none'
+  );
+}
+
+function getRotationDelta(mode: string, pageNumber: number): number {
+  switch (mode) {
+    case '90cw':
+      return 90;
+    case '90ccw':
+      return -90;
+    case 'alternate':
+      return pageNumber % 2 === 1 ? 90 : -90;
+    default:
+      return 0;
+  }
+}
+
 async function generatePreview() {
   if (!pageState.pdfDoc || !pageState.pdfjsDoc) {
     showAlert('Error', 'Please load a PDF first.');
@@ -208,12 +229,7 @@ async function generatePreview() {
   const totalRounded = isBookletMode
     ? Math.ceil(totalPages / 4) * 4
     : totalPages;
-  const rotationMode =
-    (
-      document.querySelector(
-        'input[name="rotation"]:checked'
-      ) as HTMLInputElement
-    )?.value || 'none';
+  const rotationMode = getRotationMode();
 
   const pageThumbnails: Map<number, ImageBitmap> = new Map();
   const thumbnailScale = 1;
@@ -311,11 +327,7 @@ async function generatePreview() {
         if (exists) {
           const thumbnail = pageThumbnails.get(pageNumber);
           if (thumbnail) {
-            let rotation = 0;
-            if (rotationMode === '90cw') rotation = 90;
-            else if (rotationMode === '90ccw') rotation = -90;
-            else if (rotationMode === 'alternate')
-              rotation = pageNumber % 2 === 1 ? 90 : -90;
+            const rotation = getRotationDelta(rotationMode, pageNumber);
 
             const isRotated = rotation !== 0;
             const srcWidth = isRotated ? thumbnail.height : thumbnail.width;
@@ -405,29 +417,6 @@ async function generatePreview() {
   downloadBtn.disabled = false;
 }
 
-function applyRotation(doc: PDFLibDocument, mode: string) {
-  const pages = doc.getPages();
-  pages.forEach((page, index) => {
-    let rotation: number;
-    switch (mode) {
-      case '90cw':
-        rotation = 90;
-        break;
-      case '90ccw':
-        rotation = -90;
-        break;
-      case 'alternate':
-        rotation = index % 2 === 0 ? 90 : -90;
-        break;
-      default:
-        rotation = 0;
-    }
-    if (rotation !== 0) {
-      page.setRotation(degrees(page.getRotation().angle + rotation));
-    }
-  });
-}
-
 async function createBooklet() {
   if (!pageState.pdfBytes) {
     showAlert('Error', 'Please load a PDF first.');
@@ -438,13 +427,7 @@ async function createBooklet() {
 
   try {
     const sourceDoc = await loadPdfDocument(pageState.pdfBytes.slice());
-    const rotationMode =
-      (
-        document.querySelector(
-          'input[name="rotation"]:checked'
-        ) as HTMLInputElement
-      )?.value || 'none';
-    applyRotation(sourceDoc, rotationMode);
+    const rotationMode = getRotationMode();
 
     const totalPages = sourceDoc.getPageCount();
     const { rows, cols } = getGridDimensions();
@@ -497,35 +480,17 @@ async function createBooklet() {
           }
 
           if (pageNumber >= 1 && pageNumber <= totalPages) {
-            const [embeddedPage] = await outputDoc.embedPdf(sourceDoc, [
-              pageNumber - 1,
-            ]);
-            const { width: srcW, height: srcH } = embeddedPage;
-
-            const availableWidth = cellWidth - padding * 2;
-            const availableHeight = cellHeight - padding * 2;
-            const scale = Math.min(
-              availableWidth / srcW,
-              availableHeight / srcH
+            await drawBookletPage(
+              outputPage,
+              sourceDoc.getPage(pageNumber - 1),
+              {
+                x: c * cellWidth + padding,
+                y: sheetHeight - (r + 1) * cellHeight + padding,
+                width: cellWidth - padding * 2,
+                height: cellHeight - padding * 2,
+              },
+              getRotationDelta(rotationMode, pageNumber)
             );
-
-            const scaledWidth = srcW * scale;
-            const scaledHeight = srcH * scale;
-
-            const x =
-              c * cellWidth + padding + (availableWidth - scaledWidth) / 2;
-            const y =
-              sheetHeight -
-              (r + 1) * cellHeight +
-              padding +
-              (availableHeight - scaledHeight) / 2;
-
-            outputPage.drawPage(embeddedPage, {
-              x,
-              y,
-              width: scaledWidth,
-              height: scaledHeight,
-            });
           }
         }
       }
