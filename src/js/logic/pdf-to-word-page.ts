@@ -12,6 +12,7 @@ import { loadPyMuPDF } from '../utils/pymupdf-loader.js';
 import { normalizeCmykForDocx } from '../utils/ghostscript-loader.js';
 import { batchDecryptIfNeeded } from '../utils/password-prompt.js';
 import { deduplicateFileName } from '../utils/deduplicate-filename.js';
+import { normalizeDocxForWord } from '../utils/docx-normalizer.js';
 
 onPageReady(() => {
   const fileInput = document.getElementById('file-input') as HTMLInputElement;
@@ -122,10 +123,14 @@ onPageReady(() => {
         const file = state.files[0];
         showLoader(trText('Converting {{name}}...', { name: file.name }));
 
-        const docxBlob = await pymupdf.pdfToDocx(
+        const baseName = file.name.replace(/\.pdf$/i, '');
+        const rawDocxBlob = await pymupdf.pdfToDocx(
           await normalizeCmykForDocx(file)
         );
-        const outName = file.name.replace(/\.pdf$/i, '') + '.docx';
+        const docxBlob = await normalizeDocxForWord(rawDocxBlob, {
+          title: baseName,
+        });
+        const outName = `${baseName}.docx`;
 
         downloadFile(docxBlob, outName);
         hideLoader();
@@ -153,10 +158,13 @@ onPageReady(() => {
             })
           );
 
-          const docxBlob = await pymupdf.pdfToDocx(
+          const baseName = file.name.replace(/\.pdf$/i, '');
+          const rawDocxBlob = await pymupdf.pdfToDocx(
             await normalizeCmykForDocx(file)
           );
-          const baseName = file.name.replace(/\.pdf$/i, '');
+          const docxBlob = await normalizeDocxForWord(rawDocxBlob, {
+            title: baseName,
+          });
           const arrayBuffer = await docxBlob.arrayBuffer();
           const zipEntryName = deduplicateFileName(
             `${baseName}.docx`,
