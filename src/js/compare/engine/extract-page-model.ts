@@ -535,6 +535,12 @@ export function mergeIntoLines(
   });
 }
 
+function annotationString(textObj: unknown, legacy: unknown): string {
+  const str = (textObj as { str?: unknown } | undefined)?.str;
+  const value = typeof str === 'string' ? str : legacy;
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 function extractAnnotations(
   rawAnnotations: Array<Record<string, unknown>>,
   viewport: pdfjsLib.PageViewport
@@ -566,8 +572,8 @@ function extractAnnotations(
         id: `ann-${index}`,
         subtype: (ann.subtype as string) || 'Unknown',
         rect,
-        contents: ((ann.contents as string) || '').trim(),
-        title: ((ann.title as string) || '').trim(),
+        contents: annotationString(ann.contentsObj, ann.contents),
+        title: annotationString(ann.titleObj, ann.title),
         color: color ? `rgb(${color.join(',')})` : '',
       };
     });

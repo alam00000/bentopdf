@@ -62,7 +62,7 @@ export function diffAnnotations(
         type: 'removed',
         category: 'annotation',
         description: formatAnnotationDescription('Removed', ann),
-        beforeText: ann.contents || ann.title || '',
+        beforeText: annotationLabel(ann),
         afterText: '',
         beforeRects: [ann.rect],
         afterRects: [],
@@ -78,7 +78,7 @@ export function diffAnnotations(
         category: 'annotation',
         description: formatAnnotationDescription('Added', ann),
         beforeText: '',
-        afterText: ann.contents || ann.title || '',
+        afterText: annotationLabel(ann),
         beforeRects: [],
         afterRects: [ann.rect],
       });
@@ -96,11 +96,20 @@ function shouldCompareAnnotation(annotation: CompareAnnotation): boolean {
   return Boolean(annotation.contents || annotation.title);
 }
 
+// The comment text, with the author next to it when both are present, so an
+// author-only change is visible in the change list.
+function annotationLabel(annotation: CompareAnnotation): string {
+  if (annotation.contents && annotation.title) {
+    return `${annotation.contents} (${annotation.title})`;
+  }
+  return annotation.contents || annotation.title || '';
+}
+
 function formatAnnotationDescription(
   action: 'Added' | 'Removed',
   annotation: CompareAnnotation
 ): string {
-  const label = annotation.contents || annotation.title;
+  const label = annotationLabel(annotation);
   if (!label) {
     return `${action} ${annotation.subtype} annotation`;
   }
@@ -109,7 +118,13 @@ function formatAnnotationDescription(
 }
 
 function annotationKey(ann: CompareAnnotation): string {
-  return `${ann.subtype}|${ann.contents}|${Math.round(ann.rect.x)},${Math.round(ann.rect.y)}`;
+  return JSON.stringify([
+    ann.subtype,
+    ann.contents,
+    ann.title,
+    Math.round(ann.rect.x),
+    Math.round(ann.rect.y),
+  ]);
 }
 
 export function diffImages(
