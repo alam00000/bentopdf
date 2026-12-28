@@ -267,7 +267,10 @@ export function resetAndReloadTool(preResetCallback?: () => void) {
 }
 
 /**
- * Wrapper for pdfjsLib.getDocument that adds the required wasmUrl configuration.
+ * Wrapper for pdfjsLib.getDocument that adds the required wasmUrl configuration,
+ * plus the CMap and standard font data locations. Without cMapUrl, text in
+ * non-embedded CJK fonts (e.g. MS-Mincho with UniJIS-UCS2-H) cannot be decoded
+ * and renders blank.
  * Use this instead of calling pdfjsLib.getDocument directly.
  * @param src The source to load (url string, typed array, or parameters object)
  * @returns The PDF loading task
@@ -286,6 +289,10 @@ export function getPDFDocument(
   }
 
   return pdfjsLib.getDocument({
+    cMapUrl: import.meta.env.BASE_URL + 'pdfjs-viewer/cmaps/',
+    cMapPacked: true,
+    standardFontDataUrl:
+      import.meta.env.BASE_URL + 'pdfjs-viewer/standard_fonts/',
     ...params,
     wasmUrl: import.meta.env.BASE_URL + 'pdfjs-viewer/wasm/',
   });
