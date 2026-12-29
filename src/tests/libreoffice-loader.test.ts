@@ -6,14 +6,15 @@ import * as XLSX from 'xlsx';
 const { convert, terminate, engines } = vi.hoisted(() => ({
   convert: vi.fn(),
   terminate: vi.fn(),
-  engines: { started: 0 },
+  engines: { started: 0, options: {} as Record<string, unknown> },
 }));
 
 vi.mock('@matbee/libreoffice-converter/browser', () => ({
   WorkerBrowserConverter: class {
     worker = new Worker('engine.js');
-    constructor() {
+    constructor(options: Record<string, unknown>) {
       engines.started++;
+      engines.options = options;
     }
     initialize = () => Promise.resolve();
     convert = convert;
@@ -172,6 +173,41 @@ describe('LibreOfficeConverter', () => {
     expect(pdf.type).toBe('application/pdf');
     expect(engines.started).toBe(2);
     expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('uses the engine files streamed by the service worker', async () => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: { controller: {} },
+    });
+    vi.mocked(fetch).mockResolvedValue(
+      new Response(null, { headers: { 'X-Engine-Stream': '1' } })
+    );
+
+    try {
+      await new LibreOfficeConverter('/base/').initialize();
+    } finally {
+      Reflect.deleteProperty(navigator, 'serviceWorker');
+    }
+
+    expect(engines.options.sofficeWasm).toBe('/base/soffice.wasm');
+    expect(engines.options.sofficeData).toBe('/base/soffice.data');
+    expect(URL.createObjectURL).not.toHaveBeenCalled();
+  });
+
+  it('unpacks the engine itself when the service worker is older', async () => {
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: { controller: {} },
+    });
+
+    try {
+      await new LibreOfficeConverter('/base/').initialize();
+    } finally {
+      Reflect.deleteProperty(navigator, 'serviceWorker');
+    }
+
+    expect(engines.options.sofficeWasm).toBe('blob:engine');
   });
 
   it('retries a crashed docx without its embedded objects', async () => {

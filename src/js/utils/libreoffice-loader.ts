@@ -91,6 +91,16 @@ async function fetchAsDecompressedUrl(
   return URL.createObjectURL(new Blob([blob], { type: mimeType }));
 }
 
+async function isStreamedByServiceWorker(basePath: string): Promise<boolean> {
+  if (!navigator.serviceWorker?.controller) return false;
+  try {
+    const response = await fetch(`${basePath}soffice.wasm`, { method: 'HEAD' });
+    return response.headers.has('X-Engine-Stream');
+  } catch {
+    return false;
+  }
+}
+
 export class LibreOfficeConverter {
   private converter: WorkerBrowserConverter | null = null;
   private initialized = false;
@@ -183,7 +193,14 @@ export class LibreOfficeConverter {
     }
   }
 
-  private loadAssets(): Promise<[string, string]> {
+  private async loadAssets(): Promise<[string, string]> {
+    if (await isStreamedByServiceWorker(this.basePath)) {
+      return [`${this.basePath}soffice.wasm`, `${this.basePath}soffice.data`];
+    }
+    return this.unpackAssets();
+  }
+
+  private unpackAssets(): Promise<[string, string]> {
     this.assetUrls ??= Promise.all([
       fetchAsDecompressedUrl(
         `${this.basePath}soffice.wasm.gz`,
