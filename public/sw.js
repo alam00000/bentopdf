@@ -101,6 +101,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (isLocal && ENGINE_FILE.test(url.pathname)) {
+    event.respondWith(decompressedEngineFile(event.request));
+    return;
+  }
+
   if (isLocal && url.pathname.includes('/locales/')) {
     event.respondWith(networkFirstStrategy(event.request));
   } else if (shouldCache(url.pathname, isCDN)) {
@@ -116,6 +121,38 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(networkFirstStrategy(event.request));
   }
 });
+
+/**
+ * The LibreOffice engine ships only as .gz files. Serving the unpacked files
+ * as a stream spares the page from holding about 250 MB in blobs, which fails
+ * with "Failed to fetch" when the browser has little storage left.
+ */
+const ENGINE_FILE = /\/libreoffice-wasm\/soffice\.(wasm|data)$/;
+
+async function decompressedEngineFile(request) {
+  const headers = {
+    'Content-Type': request.url.endsWith('.wasm')
+      ? 'application/wasm'
+      : 'application/octet-stream',
+  };
+  if (request.method === 'HEAD') {
+    return new Response(null, {
+      headers: { ...headers, 'X-Engine-Stream': '1' },
+    });
+  }
+
+  const packed = await cacheFirstStrategyWithDedup(
+    new Request(`${request.url}.gz`),
+    false
+  );
+  if (!packed.ok || !packed.body) return packed;
+
+  // Some servers send .gz files with Content-Encoding, already unpacked here.
+  const unpacked = /gzip/i.test(packed.headers.get('Content-Encoding') || '')
+    ? packed.body
+    : packed.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(unpacked, { headers });
+}
 
 /**
  * Cache-first strategy with deduplication
@@ -141,19 +178,25 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
       networkResponse.status === 200 &&
       !networkResponse.redirected
     ) {
+      // A failed cache write (such as a full storage quota on the large WASM
+      // files) must not fail the request, because the download itself worked.
       const clone = networkResponse.clone();
-      const buffer = await clone.arrayBuffer();
-      if (buffer.byteLength > 0) {
-        const cache = await caches.open(CACHE_NAME);
-        await removeDuplicateCache(cache, fileName, isCDN);
-        await cache.put(
-          request,
-          new Response(buffer, {
-            status: networkResponse.status,
-            statusText: networkResponse.statusText,
-            headers: networkResponse.headers,
-          })
-        );
+      try {
+        const buffer = await clone.arrayBuffer();
+        if (buffer.byteLength > 0) {
+          const cache = await caches.open(CACHE_NAME);
+          await removeDuplicateCache(cache, fileName, isCDN);
+          await cache.put(
+            request,
+            new Response(buffer, {
+              status: networkResponse.status,
+              statusText: networkResponse.statusText,
+              headers: networkResponse.headers,
+            })
+          );
+        }
+      } catch (cacheError) {
+        console.warn('[ServiceWorker] Could not cache:', fileName, cacheError);
       }
     }
 
