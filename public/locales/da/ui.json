@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Komprimeringsmotoren returnerede et ulæseligt resultat.",
   "The compression engine stopped unexpectedly.": "Komprimeringsmotoren stoppede uventet.",
   "The current password you entered is incorrect. Please try again.": "Den nuværende adgangskode, du indtastede, er forkert. Prøv igen.",
+  "The engine could not be downloaded. Check your connection and try again.": "Motoren kunne ikke downloades. Kontrollér din internetforbindelse, og prøv igen.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Følgende feltnavne findes allerede i den uploadede PDF: {{conflictList}}. Omdøb disse felter, før du downloader.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Følgende feltnavne bruges mere end én gang: {{duplicateList}}. Omdøb disse felter, så navnene er unikke, før du downloader.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Det angivne antal sider ({{length}}) svarer ikke til det nuværende antal sider i dokumentet ({{currentGridCount}}). Angiv en komplet rækkefølge for alle sider.",

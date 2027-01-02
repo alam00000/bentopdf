@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Công cụ nén trả về kết quả không đọc được.",
   "The compression engine stopped unexpectedly.": "Công cụ nén dừng đột ngột.",
   "The current password you entered is incorrect. Please try again.": "Mật khẩu hiện tại bạn nhập không đúng. Vui lòng thử lại.",
+  "The engine could not be downloaded. Check your connection and try again.": "Không thể tải xuống công cụ. Hãy kiểm tra kết nối internet của bạn và thử lại.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Các tên trường sau đã tồn tại trong PDF đã tải lên: {{conflictList}}. Hãy đổi tên các trường này trước khi tải xuống.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Các tên trường sau được dùng nhiều lần: {{duplicateList}}. Hãy đổi tên các trường này thành tên duy nhất trước khi tải xuống.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Số trang đã chỉ định ({{length}}) không khớp với số trang hiện tại trong tài liệu ({{currentGridCount}}). Vui lòng cung cấp thứ tự đầy đủ cho tất cả trang.",

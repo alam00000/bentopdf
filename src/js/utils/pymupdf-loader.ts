@@ -70,19 +70,24 @@ export async function loadPyMuPDF(): Promise<PyMuPDFInstance> {
         );
       }
 
-      cachedPyMuPDF = new module.PyMuPDF({
+      const instance: PyMuPDFInstance = new module.PyMuPDF({
         assetPath: `${normalizedPymupdf}assets/`,
       });
 
-      await cachedPyMuPDF.load();
+      await instance.load();
+      cachedPyMuPDF = instance;
 
       console.log('[PyMuPDF Loader] Successfully loaded from CDN');
-      return cachedPyMuPDF;
+      return instance;
     } catch (error: unknown) {
       loadPromise = null;
       const msg = error instanceof Error ? error.message : String(error);
       throw new Error(
-        trText('Failed to load PyMuPDF from CDN: {{msg}}', { msg }),
+        msg.includes('ModuleNotFoundError')
+          ? trText(
+              'The engine could not be downloaded. Check your connection and try again.'
+            )
+          : trText('Failed to load PyMuPDF from CDN: {{msg}}', { msg }),
         {
           cause: error,
         }

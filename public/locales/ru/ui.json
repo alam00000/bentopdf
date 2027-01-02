@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Движок сжатия вернул нечитаемый результат.",
   "The compression engine stopped unexpectedly.": "Движок сжатия неожиданно остановился.",
   "The current password you entered is incorrect. Please try again.": "Введённый вами текущий пароль неверен. Попробуйте ещё раз.",
+  "The engine could not be downloaded. Check your connection and try again.": "Не удалось скачать движок. Проверьте подключение к интернету и повторите попытку.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Следующие имена полей уже есть в загруженном PDF: {{conflictList}}. Переименуйте эти поля перед скачиванием.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Следующие имена полей используются более одного раза: {{duplicateList}}. Переименуйте эти поля, чтобы имена были уникальными, перед скачиванием.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Указанное число страниц ({{length}}) не совпадает с текущим числом страниц в документе ({{currentGridCount}}). Задайте полный порядок для всех страниц.",

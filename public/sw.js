@@ -144,16 +144,7 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
       const clone = networkResponse.clone();
       const buffer = await clone.arrayBuffer();
       if (buffer.byteLength > 0) {
-        const cache = await caches.open(CACHE_NAME);
-        await removeDuplicateCache(cache, fileName, isCDN);
-        await cache.put(
-          request,
-          new Response(buffer, {
-            status: networkResponse.status,
-            statusText: networkResponse.statusText,
-            headers: networkResponse.headers,
-          })
-        );
+        await saveToCache(request, networkResponse, buffer, isCDN);
       }
     }
 
@@ -182,15 +173,7 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
             const fbClone = fallbackResponse.clone();
             const fbBuffer = await fbClone.arrayBuffer();
             if (fbBuffer.byteLength > 0) {
-              const cache = await caches.open(CACHE_NAME);
-              await cache.put(
-                localUrl,
-                new Response(fbBuffer, {
-                  status: fallbackResponse.status,
-                  statusText: fallbackResponse.statusText,
-                  headers: fallbackResponse.headers,
-                })
-              );
+              await saveToCache(localUrl, fallbackResponse, fbBuffer);
             }
             return fallbackResponse;
           }
@@ -207,18 +190,46 @@ async function cacheFirstStrategyWithDedup(request, isCDN) {
 }
 
 async function findCachedFile(requestUrl) {
-  const cache = await caches.open(CACHE_NAME);
+  try {
+    const cache = await caches.open(CACHE_NAME);
 
-  const exactMatch = await cache.match(requestUrl);
-  if (exactMatch) {
-    const clone = exactMatch.clone();
-    const buffer = await clone.arrayBuffer();
-    if (buffer.byteLength > 0) {
-      return exactMatch;
+    const exactMatch = await cache.match(requestUrl);
+    if (exactMatch) {
+      const clone = exactMatch.clone();
+      const buffer = await clone.arrayBuffer();
+      if (buffer.byteLength > 0) {
+        return exactMatch;
+      }
+      await cache.delete(requestUrl);
     }
-    await cache.delete(requestUrl);
+  } catch (error) {
+    console.warn('[ServiceWorker] Could not read cache:', requestUrl, error);
   }
   return null;
+}
+
+async function saveToCache(request, response, buffer, isCDN) {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    if (isCDN !== undefined) {
+      const url = new URL(request.url);
+      await removeDuplicateCache(cache, url.pathname.split('/').pop(), isCDN);
+    }
+    await cache.put(
+      request,
+      new Response(buffer, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+      })
+    );
+  } catch (error) {
+    console.warn(
+      '[ServiceWorker] Could not cache:',
+      request.url || request,
+      error
+    );
+  }
 }
 
 async function removeDuplicateCache(cache, fileName, isCDN) {
@@ -251,15 +262,7 @@ async function networkFirstStrategy(request) {
       const clone = networkResponse.clone();
       const buffer = await clone.arrayBuffer();
       if (buffer.byteLength > 0) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(
-          request,
-          new Response(buffer, {
-            status: networkResponse.status,
-            statusText: networkResponse.statusText,
-            headers: networkResponse.headers,
-          })
-        );
+        saveToCache(request, networkResponse, buffer);
       }
     }
 

@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "壓縮引擎傳回了無法讀取的結果。",
   "The compression engine stopped unexpectedly.": "壓縮引擎意外停止。",
   "The current password you entered is incorrect. Please try again.": "您輸入的目前密碼不正確。請再試一次。",
+  "The engine could not be downloaded. Check your connection and try again.": "無法下載引擎。請檢查您的網路連線後再試一次。",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "上傳的 PDF 中已存在以下欄位名稱：{{conflictList}}。請先重新命名這些欄位再下載。",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "以下欄位名稱重複使用：{{duplicateList}}。請先將這些欄位重新命名為不重複的名稱再下載。",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "指定的頁數（{{length}}）與文件目前的頁數（{{currentGridCount}}）不符。請提供所有頁面的完整排序。",

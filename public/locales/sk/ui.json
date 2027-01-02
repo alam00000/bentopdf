@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Kompresný nástroj vrátil nečitateľný výsledok.",
   "The compression engine stopped unexpectedly.": "Kompresný nástroj sa neočakávane zastavil.",
   "The current password you entered is incorrect. Please try again.": "Zadané aktuálne heslo je nesprávne. Skúste to znova.",
+  "The engine could not be downloaded. Check your connection and try again.": "Jadro sa nepodarilo stiahnuť. Skontrolujte pripojenie na internet a skúste to znova.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Nasledujúce názvy polí už v nahratom PDF existujú: {{conflictList}}. Pred stiahnutím tieto polia premenujte.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Nasledujúce názvy polí sú použité viackrát: {{duplicateList}}. Pred stiahnutím tieto polia premenujte, aby mali jedinečné názvy.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Počet zadaných strán ({{length}}) sa nezhoduje s aktuálnym počtom strán v dokumente ({{currentGridCount}}). Zadajte úplné poradie všetkých strán.",

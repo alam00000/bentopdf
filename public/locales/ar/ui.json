@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "أعاد محرك الضغط نتيجة غير قابلة للقراءة.",
   "The compression engine stopped unexpectedly.": "توقف محرك الضغط بشكل غير متوقع.",
   "The current password you entered is incorrect. Please try again.": "كلمة المرور الحالية التي أدخلتها غير صحيحة. يرجى المحاولة مرة أخرى.",
+  "The engine could not be downloaded. Check your connection and try again.": "تعذر تنزيل المحرك. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "أسماء الحقول التالية موجودة بالفعل في PDF المرفوع: {{conflictList}}. يرجى تغيير أسماء هذه الحقول قبل التنزيل.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "أسماء الحقول التالية مستخدمة أكثر من مرة: {{duplicateList}}. يرجى تغيير أسماء هذه الحقول لتكون فريدة قبل التنزيل.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "عدد الصفحات المحدد ({{length}}) لا يطابق العدد الحالي للصفحات في المستند ({{currentGridCount}}). يرجى تقديم ترتيب كامل لجميع الصفحات.",

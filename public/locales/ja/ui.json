@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "圧縮エンジンが読み取れない結果を返しました。",
   "The compression engine stopped unexpectedly.": "圧縮エンジンが予期せず停止しました。",
   "The current password you entered is incorrect. Please try again.": "入力した現在のパスワードが正しくありません。もう一度お試しください。",
+  "The engine could not be downloaded. Check your connection and try again.": "エンジンをダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "アップロードしたPDFに次のフィールド名がすでに存在します: {{conflictList}}。ダウンロードする前に、これらのフィールドの名前を変更してください。",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "次のフィールド名が複数回使われています: {{duplicateList}}。ダウンロードする前に、重複しない名前に変更してください。",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "指定されたページ数({{length}})が、ドキュメントの現在のページ数({{currentGridCount}})と一致しません。すべてのページについて完全な順序を指定してください。",

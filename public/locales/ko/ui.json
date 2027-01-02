@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "압축 엔진이 읽을 수 없는 결과를 반환했습니다.",
   "The compression engine stopped unexpectedly.": "압축 엔진이 예기치 않게 중지되었습니다.",
   "The current password you entered is incorrect. Please try again.": "입력한 현재 비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
+  "The engine could not be downloaded. Check your connection and try again.": "엔진을 다운로드할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "업로드한 PDF에 다음 필드 이름이 이미 있습니다: {{conflictList}}. 다운로드하기 전에 이 필드의 이름을 바꿔 주세요.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "다음 필드 이름이 두 번 이상 사용되었습니다: {{duplicateList}}. 다운로드하기 전에 고유한 이름으로 바꿔 주세요.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "지정한 페이지 수({{length}})가 문서의 현재 페이지 수({{currentGridCount}})와 일치하지 않습니다. 모든 페이지의 순서를 빠짐없이 입력해 주세요.",

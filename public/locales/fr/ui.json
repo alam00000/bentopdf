@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Le moteur de compression a renvoyé un résultat illisible.",
   "The compression engine stopped unexpectedly.": "Le moteur de compression s’est arrêté de façon inattendue.",
   "The current password you entered is incorrect. Please try again.": "Le mot de passe actuel que vous avez saisi est incorrect. Veuillez réessayer.",
+  "The engine could not be downloaded. Check your connection and try again.": "Impossible de télécharger le moteur. Vérifiez votre connexion Internet et réessayez.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Les noms de champs suivants existent déjà dans le PDF importé : {{conflictList}}. Renommez ces champs avant de télécharger.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Les noms de champs suivants sont utilisés plusieurs fois : {{duplicateList}}. Renommez ces champs pour utiliser des noms uniques avant de télécharger.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Le nombre de pages indiqué ({{length}}) ne correspond pas au nombre actuel de pages du document ({{currentGridCount}}). Veuillez fournir un ordre complet pour toutes les pages.",

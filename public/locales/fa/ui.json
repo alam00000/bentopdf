@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "موتور فشرده‌سازی نتیجه‌ای ناخوانا برگرداند.",
   "The compression engine stopped unexpectedly.": "موتور فشرده‌سازی به‌طور غیرمنتظره متوقف شد.",
   "The current password you entered is incorrect. Please try again.": "رمز عبور فعلی که وارد کردید نادرست است. لطفاً دوباره تلاش کنید.",
+  "The engine could not be downloaded. Check your connection and try again.": "دانلود موتور ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "نام فیلدهای زیر از قبل در PDF بارگذاری‌شده وجود دارند: {{conflictList}}. لطفاً پیش از دانلود نام این فیلدها را تغییر دهید.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "نام فیلدهای زیر بیش از یک بار استفاده شده‌اند: {{duplicateList}}. لطفاً پیش از دانلود نام این فیلدها را به نام‌های یکتا تغییر دهید.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "تعداد صفحه‌های مشخص‌شده ({{length}}) با تعداد فعلی صفحه‌های سند ({{currentGridCount}}) برابر نیست. لطفاً ترتیب کاملی برای همهٔ صفحه‌ها بدهید.",

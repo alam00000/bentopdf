@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Mesin kompresi mengembalikan hasil yang tidak dapat dibaca.",
   "The compression engine stopped unexpectedly.": "Mesin kompresi berhenti secara tak terduga.",
   "The current password you entered is incorrect. Please try again.": "Kata sandi saat ini yang Anda masukkan salah. Silakan coba lagi.",
+  "The engine could not be downloaded. Check your connection and try again.": "Mesin tidak dapat diunduh. Periksa koneksi internet Anda dan coba lagi.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Nama kolom berikut sudah ada di PDF yang diunggah: {{conflictList}}. Silakan ganti nama kolom tersebut sebelum mengunduh.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Nama kolom berikut digunakan lebih dari sekali: {{duplicateList}}. Silakan ganti nama kolom tersebut agar unik sebelum mengunduh.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Jumlah halaman yang ditentukan ({{length}}) tidak sesuai dengan jumlah halaman dokumen saat ini ({{currentGridCount}}). Silakan berikan urutan lengkap untuk semua halaman.",

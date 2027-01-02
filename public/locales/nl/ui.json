@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "De compressie-engine gaf een onleesbaar resultaat terug.",
   "The compression engine stopped unexpectedly.": "De compressie-engine is onverwacht gestopt.",
   "The current password you entered is incorrect. Please try again.": "Het huidige wachtwoord dat je hebt ingevoerd is onjuist. Probeer het opnieuw.",
+  "The engine could not be downloaded. Check your connection and try again.": "De engine kon niet worden gedownload. Controleer je internetverbinding en probeer het opnieuw.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "De volgende veldnamen bestaan al in de geüploade PDF: {{conflictList}}. Geef deze velden een andere naam voordat je downloadt.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "De volgende veldnamen worden meer dan eens gebruikt: {{duplicateList}}. Geef deze velden unieke namen voordat je downloadt.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Het opgegeven aantal pagina's ({{length}}) komt niet overeen met het huidige aantal pagina's in het document ({{currentGridCount}}). Geef een volledige volgorde op voor alle pagina's.",

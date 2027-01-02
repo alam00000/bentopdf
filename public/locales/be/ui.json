@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Рухавік сціску вярнуў нечытэльны вынік.",
   "The compression engine stopped unexpectedly.": "Рухавік сціску нечакана спыніўся.",
   "The current password you entered is incorrect. Please try again.": "Уведзены бягучы пароль няправільны. Паспрабуйце яшчэ раз.",
+  "The engine could not be downloaded. Check your connection and try again.": "Не ўдалося спампаваць рухавік. Праверце падключэнне да інтэрнэту і паспрабуйце яшчэ раз.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Наступныя назвы палёў ужо існуюць у загружаным PDF: {{conflictList}}. Перайменуйце гэтыя палі, перш чым спампоўваць.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Наступныя назвы палёў выкарыстоўваюцца больш за адзін раз: {{duplicateList}}. Перайменуйце гэтыя палі, каб назвы былі ўнікальнымі, перш чым спампоўваць.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Колькасць указаных старонак ({{length}}) не супадае з бягучай колькасцю старонак у дакуменце ({{currentGridCount}}). Укажыце поўны парадак для ўсіх старонак.",

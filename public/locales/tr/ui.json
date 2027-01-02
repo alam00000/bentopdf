@@ -1423,6 +1423,7 @@
   "The compression engine returned an unreadable result.": "Sıkıştırma motoru okunamayan bir sonuç döndürdü.",
   "The compression engine stopped unexpectedly.": "Sıkıştırma motoru beklenmedik şekilde durdu.",
   "The current password you entered is incorrect. Please try again.": "Girdiğiniz mevcut parola hatalı. Lütfen tekrar deneyin.",
+  "The engine could not be downloaded. Check your connection and try again.": "Motor indirilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
   "The following field names already exist in the uploaded PDF: {{conflictList}}. Please rename these fields before downloading.": "Aşağıdaki alan adları yüklenen PDF'de zaten var: {{conflictList}}. İndirmeden önce lütfen bu alanları yeniden adlandırın.",
   "The following field names are used more than once: {{duplicateList}}. Please rename these fields to use unique names before downloading.": "Aşağıdaki alan adları birden fazla kez kullanılıyor: {{duplicateList}}. İndirmeden önce lütfen bu alanları benzersiz adlarla yeniden adlandırın.",
   "The number of pages specified ({{length}}) does not match the current number of pages in the document ({{currentGridCount}}). Please provide a complete ordering for all pages.": "Belirtilen sayfa sayısı ({{length}}) belgedeki mevcut sayfa sayısıyla ({{currentGridCount}}) eşleşmiyor. Lütfen tüm sayfalar için eksiksiz bir sıralama girin.",
