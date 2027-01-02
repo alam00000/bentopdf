@@ -3216,6 +3216,16 @@
     ],
     "pageCount": 1
   },
+  "125166a328cc": {
+    "text": "The default mode changes neither: the content is untouched, so quality is identical, and the file stays about the same size because the hidden margin data is still inside. Flattening Crop takes that data out and leaves the rest as it is. With Convert pages to images, cropped pages become pictures, which typically makes the file bigger.",
+    "tags": [
+      "p"
+    ],
+    "pages": [
+      "crop-pdf"
+    ],
+    "pageCount": 1
+  },
   "1263bd730731": {
     "text": "0 nodes",
     "tags": [
@@ -14824,16 +14834,6 @@
     ],
     "pageCount": 137
   },
-  "575c4dfaf964": {
-    "text": "In the default mode, yes: nothing is re-rendered, so text, links, and vector graphics stay exactly as they were. Flattening Crop renders each cropped page as an image, which removes selectable text and usually makes the file larger.",
-    "tags": [
-      "p"
-    ],
-    "pages": [
-      "crop-pdf"
-    ],
-    "pageCount": 1
-  },
   "575f2f6838f7": {
     "text": "Does adding a watermark change the original text or image quality? <1/>",
     "tags": [
@@ -15114,6 +15114,16 @@
     ],
     "pageCount": 1
   },
+  "5907976f6df5": {
+    "text": "<1/> Convert pages to images",
+    "tags": [
+      "label"
+    ],
+    "pages": [
+      "crop-pdf"
+    ],
+    "pageCount": 1
+  },
   "5921a85238cc": {
     "text": "What restrictions exactly get removed? <1/>",
     "tags": [
@@ -15121,6 +15131,16 @@
     ],
     "pages": [
       "remove-restrictions"
+    ],
+    "pageCount": 1
+  },
+  "5930668d9ead": {
+    "text": "The cropped area is only hidden and can still be recovered from the file. Turn on Flattening Crop to remove it.",
+    "tags": [
+      "p"
+    ],
+    "pages": [
+      "crop-pdf"
     ],
     "pageCount": 1
   },
@@ -32412,6 +32432,16 @@
     ],
     "pageCount": 1
   },
+  "bd1377dce9b9": {
+    "text": "<1/> Flattening Crop (deletes the cropped area)",
+    "tags": [
+      "label"
+    ],
+    "pages": [
+      "crop-pdf"
+    ],
+    "pageCount": 1
+  },
   "bd1df9dec8cf": {
     "text": "How to pdf to png online",
     "tags": [
@@ -33116,16 +33146,6 @@
     ],
     "pages": [
       "edit-metadata"
-    ],
-    "pageCount": 1
-  },
-  "c039bd34cc7d": {
-    "text": "<1/> Flattening Crop (converts pages to images)",
-    "tags": [
-      "label"
-    ],
-    "pages": [
-      "crop-pdf"
     ],
     "pageCount": 1
   },
@@ -36795,16 +36815,6 @@
     ],
     "pages": [
       "change-permissions"
-    ],
-    "pageCount": 1
-  },
-  "d5efdf3881fc": {
-    "text": "The default mode changes neither: the content is untouched, so quality is identical, and the file stays about the same size because the hidden margin data is still inside. Flattening Crop replaces cropped pages with images, which typically makes the file bigger rather than smaller.",
-    "tags": [
-      "p"
-    ],
-    "pages": [
-      "crop-pdf"
     ],
     "pageCount": 1
   },
@@ -43283,6 +43293,16 @@
     ],
     "pages": [
       "txt-to-pdf"
+    ],
+    "pageCount": 1
+  },
+  "fd92ab5a151a": {
+    "text": "In the default mode, yes: nothing is re-rendered, so text, links, and vector graphics stay exactly as they were. Flattening Crop keeps the text inside the box selectable too. Only its Convert pages to images option turns each cropped page into a picture, which removes selectable text and usually makes the file larger.",
+    "tags": [
+      "p"
+    ],
+    "pages": [
+      "crop-pdf"
     ],
     "pageCount": 1
   },

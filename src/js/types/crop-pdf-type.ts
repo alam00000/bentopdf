@@ -8,6 +8,16 @@ export interface CropPercentages {
   height: number;
 }
 
+export interface PageCropPlacement {
+  box: CropPercentages;
+  matrix: [number, number, number, number, number, number];
+}
+
+export interface PageCrop {
+  pageIndex: number;
+  box: CropPercentages;
+}
+
 export interface CropperState {
   pdfDoc: PDFDocumentProxy | null;
   currentPageNum: number;

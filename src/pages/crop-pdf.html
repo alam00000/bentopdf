@@ -167,7 +167,7 @@
       </div>
 
       <!-- Cropper Editor (shown after file upload) -->
-      <div id="cropper-editor" class="hidden w-full max-w-6xl mt-6">
+      <div id="cropper-editor" class="group hidden w-full max-w-6xl mt-6">
         <!-- Page Navigation and Controls -->
         <div
           class="flex flex-col md:flex-row items-center justify-between gap-4 mb-4 p-3 bg-gray-800 rounded-lg border border-gray-700"
@@ -203,7 +203,17 @@
                 id="destructive-crop-toggle"
                 class="w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600 focus:ring-indigo-500"
               />
-              Flattening Crop (converts pages to images)
+              Flattening Crop (deletes the cropped area)
+            </label>
+            <label
+              class="hidden group-has-[#destructive-crop-toggle:checked]:flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                id="image-crop-toggle"
+                class="w-4 h-4 rounded text-indigo-600 bg-gray-700 border-gray-600 focus:ring-indigo-500"
+              />
+              Convert pages to images
             </label>
             <label
               class="flex items-center gap-2 text-sm font-medium text-gray-300 cursor-pointer"
@@ -217,6 +227,14 @@
             </label>
           </div>
         </div>
+
+        <p
+          id="crop-notice"
+          class="mb-4 text-sm text-yellow-400 group-has-[#destructive-crop-toggle:checked]:hidden"
+        >
+          The cropped area is only hidden and can still be recovered from the
+          file. Turn on Flattening Crop to remove it.
+        </p>
 
         <!-- Cropper Container -->
         <div
@@ -401,9 +419,10 @@
           </summary>
           <p class="faq-d-a">
             In the default mode, yes: nothing is re-rendered, so text, links,
-            and vector graphics stay exactly as they were. Flattening Crop
-            renders each cropped page as an image, which removes selectable text
-            and usually makes the file larger.
+            and vector graphics stay exactly as they were. Flattening Crop keeps
+            the text inside the box selectable too. Only its Convert pages to
+            images option turns each cropped page into a picture, which removes
+            selectable text and usually makes the file larger.
           </p>
         </details>
         <details class="faq-d">
@@ -456,9 +475,10 @@
           <p class="faq-d-a">
             The default mode changes neither: the content is untouched, so
             quality is identical, and the file stays about the same size because
-            the hidden margin data is still inside. Flattening Crop replaces
-            cropped pages with images, which typically makes the file bigger
-            rather than smaller.
+            the hidden margin data is still inside. Flattening Crop takes that
+            data out and leaves the rest as it is. With Convert pages to images,
+            cropped pages become pictures, which typically makes the file
+            bigger.
           </p>
         </details>
         <details class="faq-d">

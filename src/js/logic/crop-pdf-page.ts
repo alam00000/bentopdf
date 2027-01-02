@@ -4,12 +4,24 @@ import { downloadFile, formatBytes } from '../utils/helpers.js';
 import { loadPdfWithPasswordPrompt } from '../utils/password-prompt.js';
 import Cropper from 'cropperjs';
 import * as pdfjsLib from 'pdfjs-dist';
-import { PDFDocument as PDFLibDocument } from 'pdf-lib';
-import { CropperState, CropPercentages } from '@/types';
-import { loadPdfDocument } from '../utils/load-pdf-document.js';
+import type { PDFPageProxy } from 'pdfjs-dist';
+import { CropperState, CropPercentages, PageCrop } from '@/types';
+import {
+  loadPdfDocument,
+  removeUnreferencedObjects,
+} from '../utils/load-pdf-document.js';
+import { deleteCroppedContent } from '../utils/crop-engine.js';
+import {
+  cleanCroppedPage,
+  getCropPlacement,
+  removeCroppedPageData,
+  replacePageWithImage,
+} from '../utils/flatten-crop.js';
 import '../utils/setup-pdf-worker.js';
 
 import { trText, onPageReady } from '../i18n/i18n.js';
+
+const RENDER_SCALE = 2.5;
 
 const cropperState: CropperState = {
   pdfDoc: null,
@@ -158,7 +170,7 @@ async function displayPageAsImage(num: number) {
 
   try {
     const page = await cropperState.pdfDoc.getPage(num);
-    const viewport = page.getViewport({ scale: 2.5 });
+    const viewport = page.getViewport({ scale: RENDER_SCALE });
 
     const tempCanvas = document.createElement('canvas');
     const tempCtx = tempCanvas.getContext('2d');
@@ -251,6 +263,9 @@ async function performCrop() {
   const isDestructive = (
     document.getElementById('destructive-crop-toggle') as HTMLInputElement
   )?.checked;
+  const isImageCrop = (
+    document.getElementById('image-crop-toggle') as HTMLInputElement
+  )?.checked;
   const isApplyToAll = (
     document.getElementById('apply-to-all-toggle') as HTMLInputElement
   )?.checked;
@@ -283,7 +298,9 @@ async function performCrop() {
   try {
     let finalPdfBytes;
     if (isDestructive) {
-      finalPdfBytes = await performFlatteningCrop(finalCropData);
+      finalPdfBytes = isImageCrop
+        ? await performImageCrop(finalCropData)
+        : await performFlatteningCrop(finalCropData);
     } else {
       finalPdfBytes = await performMetadataCrop(finalCropData);
     }
@@ -313,115 +330,94 @@ async function performMetadataCrop(
 
   for (const pageNum in cropData) {
     const pdfJsPage = await cropperState.pdfDoc.getPage(Number(pageNum));
-    const viewport = pdfJsPage.getViewport({ scale: 1 });
-    const crop = cropData[pageNum];
-
-    const cropX = viewport.width * crop.x;
-    const cropY = viewport.height * crop.y;
-    const cropW = viewport.width * crop.width;
-    const cropH = viewport.height * crop.height;
-
-    const visualCorners = [
-      { x: cropX, y: cropY },
-      { x: cropX + cropW, y: cropY },
-      { x: cropX + cropW, y: cropY + cropH },
-      { x: cropX, y: cropY + cropH },
-    ];
-
-    const pdfCorners = visualCorners.map((p) =>
-      viewport.convertToPdfPoint(p.x, p.y)
+    const { box } = getCropPlacement(
+      pdfJsPage.getViewport({ scale: 1 }),
+      cropData[pageNum]
     );
-    const pdfXs = pdfCorners.map((p) => p[0]);
-    const pdfYs = pdfCorners.map((p) => p[1]);
-
-    const minX = Math.min(...pdfXs);
-    const maxX = Math.max(...pdfXs);
-    const minY = Math.min(...pdfYs);
-    const maxY = Math.max(...pdfYs);
-
     const page = pdfToModify.getPages()[Number(pageNum) - 1];
-    page.setCropBox(minX, minY, maxX - minX, maxY - minY);
+    page.setCropBox(box.x, box.y, box.width, box.height);
   }
 
   return pdfToModify.save();
 }
 
+async function renderCroppedPage(
+  page: PDFPageProxy,
+  crop: CropPercentages
+): Promise<ArrayBuffer> {
+  const { width, height } = page.getViewport({ scale: RENDER_SCALE });
+  const viewport = page.getViewport({
+    scale: RENDER_SCALE,
+    offsetX: -Math.round(width * crop.x),
+    offsetY: -Math.round(height * crop.y),
+  });
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(width * crop.width));
+  canvas.height = Math.max(1, Math.round(height * crop.height));
+  await page.render({
+    canvas: null,
+    canvasContext: canvas.getContext('2d')!,
+    viewport,
+  }).promise;
+
+  const jpeg = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, 'image/jpeg', 0.9)
+  );
+  canvas.width = 0;
+  canvas.height = 0;
+  if (!jpeg) throw new Error('Could not convert the page to an image');
+  return jpeg.arrayBuffer();
+}
+
 async function performFlatteningCrop(
   cropData: Record<number, CropPercentages>
 ): Promise<Uint8Array> {
-  const newPdfDoc = await PDFLibDocument.create();
-  const sourcePdfDocForCopying = await loadPdfDocument(
-    cropperState.originalPdfBytes!
+  const crops: PageCrop[] = [];
+  for (const pageNum of Object.keys(cropData).map(Number)) {
+    const page = await cropperState.pdfDoc.getPage(pageNum);
+    const { box } = getCropPlacement(
+      page.getViewport({ scale: 1 }),
+      cropData[pageNum]
+    );
+    crops.push({ pageIndex: pageNum - 1, box });
+  }
+
+  const pdf = await loadPdfDocument(
+    await deleteCroppedContent(
+      new Uint8Array(cropperState.originalPdfBytes!),
+      crops
+    )
   );
+  crops.forEach((crop) => cleanCroppedPage(pdf, crop));
+  removeCroppedPageData(pdf);
+  return removeUnreferencedObjects(await pdf.save());
+}
+
+async function performImageCrop(
+  cropData: Record<number, CropPercentages>
+): Promise<Uint8Array> {
+  const pdf = await loadPdfDocument(cropperState.originalPdfBytes!);
   const totalPages = cropperState.pdfDoc.numPages;
 
-  for (let i = 0; i < totalPages; i++) {
-    const pageNum = i + 1;
+  for (const pageNum of Object.keys(cropData).map(Number)) {
     showLoader(
       trText('Processing page {{pageNum}} of {{totalPages}}...', {
         pageNum,
         totalPages,
       })
     );
-
-    if (cropData[pageNum]) {
-      const page = await cropperState.pdfDoc.getPage(pageNum);
-      const viewport = page.getViewport({ scale: 2.5 });
-
-      const tempCanvas = document.createElement('canvas');
-      const tempCtx = tempCanvas.getContext('2d');
-      tempCanvas.width = viewport.width;
-      tempCanvas.height = viewport.height;
-      await page.render({
-        canvas: null,
-        canvasContext: tempCtx,
-        viewport: viewport,
-      }).promise;
-
-      const finalCanvas = document.createElement('canvas');
-      const finalCtx = finalCanvas.getContext('2d');
-      const crop = cropData[pageNum];
-      const finalWidth = tempCanvas.width * crop.width;
-      const finalHeight = tempCanvas.height * crop.height;
-      finalCanvas.width = finalWidth;
-      finalCanvas.height = finalHeight;
-
-      finalCtx?.drawImage(
-        tempCanvas,
-        tempCanvas.width * crop.x,
-        tempCanvas.height * crop.y,
-        finalWidth,
-        finalHeight,
-        0,
-        0,
-        finalWidth,
-        finalHeight
-      );
-
-      const pngBytes = await new Promise<ArrayBuffer>((res) =>
-        finalCanvas.toBlob(
-          (blob) => blob?.arrayBuffer().then(res),
-          'image/jpeg',
-          0.9
-        )
-      );
-      const embeddedImage = await newPdfDoc.embedPng(pngBytes);
-      const newPage = newPdfDoc.addPage([finalWidth, finalHeight]);
-      newPage.drawImage(embeddedImage, {
-        x: 0,
-        y: 0,
-        width: finalWidth,
-        height: finalHeight,
-      });
-    } else {
-      const [copiedPage] = await newPdfDoc.copyPages(sourcePdfDocForCopying, [
-        i,
-      ]);
-      newPdfDoc.addPage(copiedPage);
-    }
+    const page = await cropperState.pdfDoc.getPage(pageNum);
+    const crop = cropData[pageNum];
+    await replacePageWithImage(
+      pdf,
+      pageNum - 1,
+      await renderCroppedPage(page, crop),
+      getCropPlacement(page.getViewport({ scale: 1 }), crop)
+    );
   }
 
-  return newPdfDoc.save();
+  removeCroppedPageData(pdf);
+  return removeUnreferencedObjects(await pdf.save());
 }
 
 export function resetState() {
