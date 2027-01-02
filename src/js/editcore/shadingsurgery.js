@@ -659,12 +659,9 @@ export async function applyShadingSurgery(savedBytes, originalBytes, pages) {
     i = j + 1;
   }
   out += xref;
-  const infoM = saved
-    .slice(saved.lastIndexOf('trailer'))
-    .match(/\/Info\s+(\d+)\s+\d+\s+R/);
   out +=
     `trailer\n<< /Size ${next} /Root ${sp.rootNum} 0 R` +
-    (infoM ? ` /Info ${infoM[1]} 0 R` : '') +
+    infoAndId(saved, sxNum) +
     ` /Prev ${sxNum} >>\nstartxref\n${xrefAt}\n%%EOF\n`;
   const u8 = new Uint8Array(out.length);
   for (let i = 0; i < out.length; i++) u8[i] = out.charCodeAt(i) & 0xff;
@@ -796,12 +793,9 @@ export async function protectPatternArtwork(bytes) {
   out += xref;
   const prev = src.lastIndexOf('startxref');
   const prevNum = parseInt(src.slice(prev + 9).trim(), 10);
-  const infoM = src
-    .slice(src.lastIndexOf('trailer'))
-    .match(/\/Info\s+(\d+)\s+\d+\s+R/);
   out +=
     `trailer\n<< /Size ${next} /Root ${op.rootNum} 0 R` +
-    (infoM ? ` /Info ${infoM[1]} 0 R` : '') +
+    infoAndId(src, prevNum) +
     (Number.isFinite(prevNum) ? ` /Prev ${prevNum}` : '') +
     ` >>\nstartxref\n${xrefAt}\n%%EOF\n`;
   const u8 = new Uint8Array(out.length);
