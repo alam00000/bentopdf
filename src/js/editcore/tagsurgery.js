@@ -1,3 +1,5 @@
+import { infoAndId } from './shadingsurgery.js';
+
 const latin = (u8) => {
   let s = '';
   const CH = 0x8000;
@@ -241,10 +243,9 @@ export function applyTagSurgery(
     i = j + 1;
   }
   out += xref;
-  const infoNum = tref('Info');
   out +=
     `trailer\n<< /Size ${next} /Root ${rootNum} 0 R` +
-    (infoNum >= 0 ? ` /Info ${infoNum} 0 R` : '') +
+    infoAndId(src, sxNum) +
     ` /Prev ${sxNum} >>\nstartxref\n${xrefAt}\n%%EOF\n`;
 
   const u8 = new Uint8Array(out.length);

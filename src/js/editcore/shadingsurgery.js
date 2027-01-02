@@ -169,6 +169,20 @@ const parsePdfUncached = (src) => {
   return { objBody, dictRef, rootNum, size, pageNum };
 };
 
+export const infoAndId = (src, prev) => {
+  const trailer = src.slice(prev, src.indexOf('startxref', prev));
+  const info = trailer.match(/\/Info\s+\d+\s+\d+\s+R/);
+  const id = trailer.match(/\/ID\s*\[\s*(<[^>]*>|\((?:\\[\s\S]|[^\\()])*\))/);
+  let out = info ? ` ${info[0]}` : '';
+  if (id) {
+    // The first ID is permanent, the second must change with every update.
+    const random = crypto.getRandomValues(new Uint8Array(16));
+    const hex = Array.from(random, (b) => b.toString(16).padStart(2, '0'));
+    out += ` /ID [${id[1]} <${hex.join('')}>]`;
+  }
+  return out;
+};
+
 export const streamData = async (bytes, src, obj) => {
   const si = src.indexOf('stream', obj.start);
   if (si < 0 || si > obj.end) return null;

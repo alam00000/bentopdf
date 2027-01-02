@@ -1,5 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { PDFDocument, PDFHexString } from 'pdf-lib';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {
   createEngine,
   modelOf,
@@ -77,4 +79,36 @@ describe('vendored editcore engine', () => {
     expect(text).toContain(B_TEXT);
     expect(text).not.toContain('The quick brown fox');
   });
+
+  it.each([
+    ['table', false],
+    ['stream', true],
+  ])(
+    'keeps the document info and ID when appending to a file with a cross-reference %s',
+    async (_style, useObjectStreams) => {
+      const doc = await PDFDocument.load(twoParagraphPdf());
+      doc.setTitle('Annual report');
+      doc.setAuthor('Jane Doe');
+      const id = PDFHexString.of('00112233445566778899aabbccddeeff');
+      doc.context.trailerInfo.ID = doc.context.obj([id, id]);
+      const original = await doc.save({ useObjectStreams });
+
+      const editor = await createEngine();
+      const [target] = modelOf(editor, original);
+      editor.editStep('delete', () => editor.deleteParagraph(target.id));
+      const saved = (await editor.saveSpliced())!;
+      editor.close();
+      expect(Buffer.from(saved).indexOf(original)).toBe(0);
+
+      const reader = await getDocument({ data: saved }).promise;
+      expect((await reader.getMetadata()).info).toMatchObject({
+        Title: 'Annual report',
+        Author: 'Jane Doe',
+      });
+      const [permanentId, changingId] = reader.fingerprints;
+      expect(permanentId).toBe('00112233445566778899aabbccddeeff');
+      expect(changingId).toMatch(/^[0-9a-f]{32}$/);
+      expect(changingId).not.toBe(permanentId);
+    }
+  );
 });

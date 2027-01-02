@@ -1,4 +1,10 @@
-import { latin, parsePdf, streamData, withObjStm } from './shadingsurgery.js';
+import {
+  infoAndId,
+  latin,
+  parsePdf,
+  streamData,
+  withObjStm,
+} from './shadingsurgery.js';
 
 function scanShowOperand(txt, at, len) {
   const body = txt.slice(at, at + len);
@@ -737,6 +743,7 @@ function rewriteStream(originalBytes, src, pdf, num, rec, text, cow, moreObjs) {
   }
 
   const prev = prevStartXref(src);
+  const kept = infoAndId(src, prev);
   const style = xrefStyle(src);
   if (style === 'classic') {
     const xrefAt = base + bytes.length;
@@ -748,7 +755,7 @@ function rewriteStream(originalBytes, src, pdf, num, rec, text, cow, moreObjs) {
       );
     const size = Math.max(pdf.size, Math.max(...nums) + 1);
     push(
-      `trailer\n<< /Size ${size} /Root ${pdf.rootNum} 0 R /Prev ${prev} >>\n`
+      `trailer\n<< /Size ${size} /Root ${pdf.rootNum} 0 R${kept} /Prev ${prev} >>\n`
     );
     push(`startxref\n${xrefAt}\n%%EOF\n`);
   } else {
@@ -774,7 +781,7 @@ function rewriteStream(originalBytes, src, pdf, num, rec, text, cow, moreObjs) {
     }
     push(
       `${xrefNum} 0 obj\n<< /Type /XRef /Size ${size} /Index [ ${index}] ` +
-        `/W [1 4 2] /Root ${pdf.rootNum} 0 R /Prev ${prev} ` +
+        `/W [1 4 2] /Root ${pdf.rootNum} 0 R${kept} /Prev ${prev} ` +
         `/Length ${rows.length} >>\nstream\n`
     );
     for (const b2 of rows) bytes.push(b2);
