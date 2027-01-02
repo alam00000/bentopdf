@@ -73,6 +73,7 @@
     "vue": "^3.5.29"
   },
   "dependencies": {
+    "@contentauth/c2pa-wasm": "^0.15.3",
     "@fontsource/cedarville-cursive": "^5.2.7",
     "@fontsource/dancing-script": "^5.2.8",
     "@fontsource/dm-sans": "^5.2.8",

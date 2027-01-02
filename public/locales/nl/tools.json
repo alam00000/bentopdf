@@ -719,6 +719,10 @@
     "name": "Combineren tot één pagina",
     "subtitle": "Alle pagina's aan elkaar plakken tot een doorlopende rol."
   },
+  "inspectC2pa": {
+    "name": "C2PA inspecteren",
+    "subtitle": "Bekijk Content Credentials en verwijder ingesloten manifesten uit afbeeldingen."
+  },
   "viewMetadata": {
     "name": "Metadata weergeven",
     "subtitle": "De verborgen eigenschappen van een PDF weergeven."

@@ -719,6 +719,10 @@
     "name": "Tek Sayfada Birleştir",
     "subtitle": "Tüm sayfaları tek bir sürekli kaydırılabilir sayfada birleştirin."
   },
+  "inspectC2pa": {
+    "name": "C2PA incele",
+    "subtitle": "İçerik kimlik bilgilerini okuyun ve görsellerdeki gömülü bildirimleri kaldırın."
+  },
   "viewMetadata": {
     "name": "Üst Veriyi Görüntüle",
     "subtitle": "PDF'nizin gizli özelliklerini inceleyin."

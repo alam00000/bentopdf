@@ -556,6 +556,10 @@
     "name": "Połącz w jedną stronę",
     "subtitle": "Połącz wszystkie strony w jeden przewijany arkusz."
   },
+  "inspectC2pa": {
+    "name": "Sprawdź C2PA",
+    "subtitle": "Odczytaj dane o pochodzeniu treści i usuń manifesty osadzone w obrazach."
+  },
   "viewMetadata": {
     "name": "Wyświetl metadane",
     "subtitle": "Zbadaj ukryte właściwości swojego pliku PDF."

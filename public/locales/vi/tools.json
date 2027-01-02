@@ -719,6 +719,10 @@
     "name": "Kết hợp thành một trang",
     "subtitle": "Ghép tất cả các trang thành một cuộn liên tục."
   },
+  "inspectC2pa": {
+    "name": "Kiểm tra C2PA",
+    "subtitle": "Xem thông tin xác thực nội dung và xóa bản kê khai nhúng trong ảnh."
+  },
   "viewMetadata": {
     "name": "Xem Metadata",
     "subtitle": "Kiểm tra các thuộc tính ẩn của PDF của bạn."

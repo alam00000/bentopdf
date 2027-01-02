@@ -719,6 +719,10 @@
     "name": "Combine to Single Page",
     "subtitle": "Stitch all pages into one continuous scroll."
   },
+  "inspectC2pa": {
+    "name": "Inspect C2PA",
+    "subtitle": "Read Content Credentials and remove embedded manifests from images."
+  },
   "viewMetadata": {
     "name": "View Metadata",
     "subtitle": "Inspect the hidden properties of your PDF."

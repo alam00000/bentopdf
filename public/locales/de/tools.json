@@ -719,6 +719,10 @@
     "name": "Zu einer Seite kombinieren",
     "subtitle": "Alle Seiten zu einem fortlaufenden Dokument zusammenfügen."
   },
+  "inspectC2pa": {
+    "name": "C2PA prüfen",
+    "subtitle": "Content Credentials lesen und eingebettete Manifeste aus Bildern entfernen."
+  },
   "viewMetadata": {
     "name": "Metadaten anzeigen",
     "subtitle": "Die versteckten Eigenschaften Ihrer PDF inspizieren."

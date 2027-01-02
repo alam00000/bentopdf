@@ -719,6 +719,10 @@
     "name": "Kombinér til én side",
     "subtitle": "Sy alle sider sammen til én lang rulle."
   },
+  "inspectC2pa": {
+    "name": "Undersøg C2PA",
+    "subtitle": "Læs indholdsoplysninger, og fjern indlejrede C2PA-manifester fra billeder."
+  },
   "viewMetadata": {
     "name": "Vis metadata",
     "subtitle": "Inspektér skjulte PDF-egenskaber."

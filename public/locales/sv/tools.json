@@ -719,6 +719,10 @@
     "name": "Kombinera till en sida",
     "subtitle": "Sy ihop alla sidor till en kontinuerlig rullning."
   },
+  "inspectC2pa": {
+    "name": "Granska C2PA",
+    "subtitle": "Läs innehållsuppgifter och ta bort inbäddade manifest från bilder."
+  },
   "viewMetadata": {
     "name": "Visa metadata",
     "subtitle": "Granska de dolda egenskaperna i din PDF."

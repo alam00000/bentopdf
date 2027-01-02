@@ -719,6 +719,10 @@
     "name": "Spojiť do jednej strany",
     "subtitle": "Zošijte všetky strany do jedného súvislého posúvania."
   },
+  "inspectC2pa": {
+    "name": "Skontrolovať C2PA",
+    "subtitle": "Pozrite si údaje o pôvode obsahu a odstráňte vložené manifesty z obrázkov."
+  },
   "viewMetadata": {
     "name": "Zobraziť metadáta",
     "subtitle": "Skontrolujte skryté vlastnosti vášho PDF."
