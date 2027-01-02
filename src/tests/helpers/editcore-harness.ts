@@ -80,6 +80,7 @@ export interface Engine {
     fmt: ModelFormat
   ): CommitResult | null;
   deleteParagraph(id: number): unknown;
+  editStep(label: string, fn: () => unknown): unknown;
   moveParagraph(id: number, dx: number, dy: number): unknown;
   saveSpliced(opts?: unknown): Promise<Uint8Array | null>;
 }

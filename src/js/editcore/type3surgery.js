@@ -1,4 +1,5 @@
 import {
+  infoAndId,
   latin,
   parsePdf,
   streamData,
@@ -765,12 +766,9 @@ function appendRevision(src, rootNum, size, pageRewrites, newObjs) {
   out += xref;
   const prevAt = src.lastIndexOf('startxref');
   const prevNum = parseInt(src.slice(prevAt + 9).trim(), 10);
-  const infoM = src
-    .slice(src.lastIndexOf('trailer'))
-    .match(/\/Info\s+(\d+)\s+\d+\s+R/);
   out +=
     `trailer\n<< /Size ${size} /Root ${rootNum} 0 R` +
-    (infoM ? ` /Info ${infoM[1]} 0 R` : '') +
+    infoAndId(src, prevNum) +
     (Number.isFinite(prevNum) ? ` /Prev ${prevNum}` : '') +
     ` >>\nstartxref\n${xrefAt}\n%%EOF\n`;
   const u8 = new Uint8Array(out.length);
