@@ -354,6 +354,7 @@ async function performFlatteningCrop(
     cropperState.originalPdfBytes!
   );
   const totalPages = cropperState.pdfDoc.numPages;
+  const renderScale = 2.5;
 
   for (let i = 0; i < totalPages; i++) {
     const pageNum = i + 1;
@@ -366,7 +367,7 @@ async function performFlatteningCrop(
 
     if (cropData[pageNum]) {
       const page = await cropperState.pdfDoc.getPage(pageNum);
-      const viewport = page.getViewport({ scale: 2.5 });
+      const viewport = page.getViewport({ scale: renderScale });
 
       const tempCanvas = document.createElement('canvas');
       const tempCtx = tempCanvas.getContext('2d');
@@ -398,20 +399,23 @@ async function performFlatteningCrop(
         finalHeight
       );
 
-      const pngBytes = await new Promise<ArrayBuffer>((res) =>
+      const jpegBytes = await new Promise<ArrayBuffer>((res) =>
         finalCanvas.toBlob(
           (blob) => blob?.arrayBuffer().then(res),
           'image/jpeg',
           0.9
         )
       );
-      const embeddedImage = await newPdfDoc.embedPng(pngBytes);
-      const newPage = newPdfDoc.addPage([finalWidth, finalHeight]);
+      const embeddedImage = await newPdfDoc.embedJpg(jpegBytes);
+      // The canvas was rendered at renderScale, so scale back to PDF points.
+      const pageWidth = finalWidth / renderScale;
+      const pageHeight = finalHeight / renderScale;
+      const newPage = newPdfDoc.addPage([pageWidth, pageHeight]);
       newPage.drawImage(embeddedImage, {
         x: 0,
         y: 0,
-        width: finalWidth,
-        height: finalHeight,
+        width: pageWidth,
+        height: pageHeight,
       });
     } else {
       const [copiedPage] = await newPdfDoc.copyPages(sourcePdfDocForCopying, [
