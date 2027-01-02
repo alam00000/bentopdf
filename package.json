@@ -140,7 +140,7 @@
     "rete-render-utils": "^2.0.3",
     "sortablejs": "^1.15.7",
     "tailwindcss": "^4.1.14",
-    "terser": "^5.46.0",
+    "terser": "^5.51.4",
     "tesseract.js": "^7.0.0",
     "tiff": "^7.1.2",
     "utif": "^3.1.0",
