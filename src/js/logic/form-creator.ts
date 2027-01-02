@@ -37,7 +37,10 @@ import {
   FormField,
   PageData,
 } from '@/types';
-import { extractExistingFields as extractExistingPdfFields } from './form-creator-extraction.js';
+import {
+  extractExistingFields as extractExistingPdfFields,
+  removeInvalidFormFieldRefs,
+} from './form-creator-extraction.js';
 import { loadPdfDocument } from '../utils/load-pdf-document.js';
 import '../utils/setup-pdf-worker.js';
 
@@ -3030,6 +3033,7 @@ async function handlePdfUpload(file: File) {
     const arrayBuffer = result.bytes;
     uploadedPdfjsDoc = result.pdf;
     uploadedPdfDoc = await loadPdfDocument(arrayBuffer);
+    removeInvalidFormFieldRefs(uploadedPdfDoc);
     uploadedFileName = file.name;
 
     // Check for existing fields and update counter
